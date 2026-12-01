@@ -1,0 +1,2745 @@
+{
+ "_doc": "第四幕锚点（rupu_a4_env.py --anchors 生成，不手改）。space=hall：BLD_INT_AncestralHall 局部（原点 = 祠堂地面中心）。blender=[X,Y,Z] 资产/祠堂局部 Blender 坐标；unity=[x,y,z] = (-X, Z, -Y)，即 FBX 导入后在同一父物体下的 localPosition；yaw_unity = -Blender rz（度，绕 +Y）。藏点件按 placements 摆进祠堂后换算到 hall。",
+ "convention": {
+  "blender_to_unity": "(X,Y,Z) -> (-X, Z, -Y)",
+  "yaw": "unity_yaw = -blender_rz",
+  "unit": "m",
+  "front": "Blender -Y = Unity +Z（祠堂正门在 Blender y=-18 → Unity z=+18）"
+ },
+ "placements": {
+  "ENV_Hide_Wall": {
+   "blender": [
+    -9.55,
+    13.6,
+    0.6
+   ],
+   "rz_blender": 90.0,
+   "unity": [
+    9.55,
+    0.6,
+    -13.6
+   ],
+   "yaw_unity": -90.0
+  },
+  "ENV_Hide_Well": {
+   "blender": [
+    0.0,
+    8.4,
+    0.0
+   ],
+   "rz_blender": 0.0,
+   "unity": [
+    -0.0,
+    0.0,
+    -8.4
+   ],
+   "yaw_unity": -0.0
+  },
+  "ENV_Hide_Plaque": {
+   "blender": [
+    0.0,
+    6.2,
+    0.9
+   ],
+   "rz_blender": 0.0,
+   "unity": [
+    -0.0,
+    0.9,
+    -6.2
+   ],
+   "yaw_unity": -0.0
+  },
+  "ENV_Shrine_Ruin_1941": {
+   "blender": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz_blender": 0.0,
+   "unity": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "yaw_unity": -0.0
+  },
+  "ENV_A4_HallSet": {
+   "blender": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz_blender": 0.0,
+   "unity": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "yaw_unity": -0.0
+  }
+ },
+ "assets": {
+  "ENV_A4_HallSet": {
+   "category": "Environments",
+   "space": "hall",
+   "objects": {
+    "ANCHOR_A4_Altar": {
+     "local_blender": [
+      1.05,
+      3.375,
+      2.04
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      1.05,
+      3.375,
+      2.04
+     ],
+     "hall_unity": [
+      -1.05,
+      2.04,
+      -3.375
+     ],
+     "yaw_unity": -0.0,
+     "ids": "A3/A4"
+    },
+    "ANCHOR_A4_Altar_Stand": {
+     "local_blender": [
+      1.05,
+      2.55,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      1.05,
+      2.55,
+      0.9
+     ],
+     "hall_unity": [
+      -1.05,
+      0.9,
+      -2.55
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_A4_Answer": {
+     "local_blender": [
+      0.0,
+      -16.6,
+      0.0
+     ],
+     "rz_blender": -180.0,
+     "hall_blender": [
+      0.0,
+      -16.6,
+      0.0
+     ],
+     "hall_unity": [
+      -0.0,
+      0.0,
+      16.6
+     ],
+     "yaw_unity": 180.0,
+     "ids": "G3"
+    },
+    "ANCHOR_A4_Basket": {
+     "local_blender": [
+      -6.75,
+      -3.6,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -6.75,
+      -3.6,
+      0.0
+     ],
+     "hall_unity": [
+      6.75,
+      0.0,
+      3.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "G4"
+    },
+    "ANCHOR_A4_Basket_Stand": {
+     "local_blender": [
+      -6.0,
+      -3.6,
+      0.0
+     ],
+     "rz_blender": 90.0,
+     "hall_blender": [
+      -6.0,
+      -3.6,
+      0.0
+     ],
+     "hall_unity": [
+      6.0,
+      0.0,
+      3.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_A4_Case": {
+     "local_blender": [
+      1.0,
+      13.5,
+      1.45
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      1.0,
+      13.5,
+      1.45
+     ],
+     "hall_unity": [
+      -1.0,
+      1.45,
+      -13.5
+     ],
+     "yaw_unity": -0.0,
+     "ids": "C1/C2"
+    },
+    "ANCHOR_A4_Case_Stand": {
+     "local_blender": [
+      1.0,
+      12.6,
+      0.6
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      1.0,
+      12.6,
+      0.6
+     ],
+     "hall_unity": [
+      -1.0,
+      0.6,
+      -12.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_A4_Desk": {
+     "local_blender": [
+      -9.02,
+      5.0,
+      1.156
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.02,
+      5.0,
+      1.156
+     ],
+     "hall_unity": [
+      9.02,
+      1.156,
+      -5.0
+     ],
+     "yaw_unity": -0.0,
+     "ids": "A5/A6/B1/B2"
+    },
+    "ANCHOR_A4_Desk_Stand": {
+     "local_blender": [
+      -8.27,
+      5.0,
+      0.35
+     ],
+     "rz_blender": 90.0,
+     "hall_blender": [
+      -8.27,
+      5.0,
+      0.35
+     ],
+     "hall_unity": [
+      8.27,
+      0.35,
+      -5.0
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_A4_DoorBar_Set": {
+     "local_blender": [
+      0.0,
+      -17.45,
+      1.44
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      -17.45,
+      1.44
+     ],
+     "hall_unity": [
+      -0.0,
+      1.44,
+      17.45
+     ],
+     "yaw_unity": -0.0,
+     "ids": "G2"
+    },
+    "ANCHOR_A4_DoorBar_Stored": {
+     "local_blender": [
+      2.05,
+      -17.5,
+      1.52
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      2.05,
+      -17.5,
+      1.52
+     ],
+     "hall_unity": [
+      -2.05,
+      1.52,
+      17.5
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_A4_HideBreath": {
+     "local_blender": [
+      8.95,
+      8.85,
+      0.35
+     ],
+     "rz_blender": 90.0,
+     "hall_blender": [
+      8.95,
+      8.85,
+      0.35
+     ],
+     "hall_unity": [
+      -8.95,
+      0.35,
+      -8.85
+     ],
+     "yaw_unity": -90.0,
+     "ids": "G"
+    },
+    "ANCHOR_A4_HideChoice": {
+     "local_blender": [
+      0.0,
+      11.6,
+      0.6
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      11.6,
+      0.6
+     ],
+     "hall_unity": [
+      -0.0,
+      0.6,
+      -11.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "C3"
+    },
+    "ANCHOR_A4_Incense": {
+     "local_blender": [
+      0.0,
+      1.9,
+      1.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      1.9,
+      1.9
+     ],
+     "hall_unity": [
+      -0.0,
+      1.9,
+      -1.9
+     ],
+     "yaw_unity": -0.0,
+     "ids": "A2"
+    },
+    "ANCHOR_A4_Incense_Box": {
+     "local_blender": [
+      0.55,
+      1.9,
+      1.75
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.55,
+      1.9,
+      1.75
+     ],
+     "hall_unity": [
+      -0.55,
+      1.75,
+      -1.9
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_A4_Incense_Stand": {
+     "local_blender": [
+      0.0,
+      1.05,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      1.05,
+      0.9
+     ],
+     "hall_unity": [
+      -0.0,
+      0.9,
+      -1.05
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_A4_Lamp": {
+     "local_blender": [
+      -9.22,
+      5.62,
+      1.156
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.22,
+      5.62,
+      1.156
+     ],
+     "hall_unity": [
+      9.22,
+      1.156,
+      -5.62
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_A4_LightsOut": {
+     "local_blender": [
+      0.0,
+      2.55,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      2.55,
+      0.9
+     ],
+     "hall_unity": [
+      -0.0,
+      0.9,
+      -2.55
+     ],
+     "yaw_unity": -0.0,
+     "ids": "G1"
+    },
+    "ANCHOR_A4_Magnifier": {
+     "local_blender": [
+      -8.87,
+      5.15,
+      1.156
+     ],
+     "rz_blender": -120.0,
+     "hall_blender": [
+      -8.87,
+      5.15,
+      1.156
+     ],
+     "hall_unity": [
+      8.87,
+      1.156,
+      -5.15
+     ],
+     "yaw_unity": 120.0
+    },
+    "ANCHOR_A4_Officer_Yard": {
+     "local_blender": [
+      0.0,
+      -9.6,
+      0.0
+     ],
+     "rz_blender": -180.0,
+     "hall_blender": [
+      0.0,
+      -9.6,
+      0.0
+     ],
+     "hall_unity": [
+      -0.0,
+      0.0,
+      9.6
+     ],
+     "yaw_unity": 180.0
+    },
+    "ANCHOR_A4_Press": {
+     "local_blender": [
+      -9.02,
+      5.42,
+      1.156
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.02,
+      5.42,
+      1.156
+     ],
+     "hall_unity": [
+      9.02,
+      1.156,
+      -5.42
+     ],
+     "yaw_unity": -0.0,
+     "ids": "B3/B4"
+    },
+    "ANCHOR_A4_RuinDesk": {
+     "local_blender": [
+      0.0,
+      13.5,
+      1.46
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      13.5,
+      1.46
+     ],
+     "hall_unity": [
+      -0.0,
+      1.46,
+      -13.5
+     ],
+     "yaw_unity": -0.0,
+     "ids": "H3"
+    },
+    "ANCHOR_A4_Seal": {
+     "local_blender": [
+      -8.9,
+      4.38,
+      1.156
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.9,
+      4.38,
+      1.156
+     ],
+     "hall_unity": [
+      8.9,
+      1.156,
+      -4.38
+     ],
+     "yaw_unity": -0.0,
+     "ids": "B6/B7"
+    },
+    "ANCHOR_A4_SearchDoor": {
+     "local_blender": [
+      0.0,
+      -18.8,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      -18.8,
+      0.0
+     ],
+     "hall_unity": [
+      -0.0,
+      0.0,
+      18.8
+     ],
+     "yaw_unity": -0.0,
+     "ids": "G"
+    },
+    "ANCHOR_A4_Searcher_Hall": {
+     "local_blender": [
+      0.0,
+      -0.6,
+      0.9
+     ],
+     "rz_blender": -180.0,
+     "hall_blender": [
+      0.0,
+      -0.6,
+      0.9
+     ],
+     "hall_unity": [
+      -0.0,
+      0.9,
+      0.6
+     ],
+     "yaw_unity": 180.0
+    },
+    "ANCHOR_A4_Searcher_Yard": {
+     "local_blender": [
+      -3.0,
+      -5.0,
+      0.0
+     ],
+     "rz_blender": -180.0,
+     "hall_blender": [
+      -3.0,
+      -5.0,
+      0.0
+     ],
+     "hall_unity": [
+      3.0,
+      0.0,
+      5.0
+     ],
+     "yaw_unity": 180.0
+    },
+    "ANCHOR_A4_Stitch": {
+     "local_blender": [
+      -9.02,
+      4.62,
+      1.156
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.02,
+      4.62,
+      1.156
+     ],
+     "hall_unity": [
+      9.02,
+      1.156,
+      -4.62
+     ],
+     "yaw_unity": -0.0,
+     "ids": "B5"
+    },
+    "ANCHOR_A4_WashBasin": {
+     "local_blender": [
+      -3.6,
+      -8.2,
+      0.73
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -3.6,
+      -8.2,
+      0.73
+     ],
+     "hall_unity": [
+      3.6,
+      0.73,
+      8.2
+     ],
+     "yaw_unity": -0.0,
+     "ids": "A1"
+    },
+    "ANCHOR_A4_WashBasin_Stand": {
+     "local_blender": [
+      -3.6,
+      -8.85,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -3.6,
+      -8.85,
+      0.0
+     ],
+     "hall_unity": [
+      3.6,
+      0.0,
+      8.85
+     ],
+     "yaw_unity": -0.0
+    },
+    "INT_Basket": {
+     "local_blender": [
+      -6.75,
+      -3.6,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -6.75,
+      -3.6,
+      0.0
+     ],
+     "hall_unity": [
+      6.75,
+      0.0,
+      3.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "G4"
+    },
+    "INT_DoorBar": {
+     "local_blender": [
+      2.05,
+      -17.5,
+      1.52
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      2.05,
+      -17.5,
+      1.52
+     ],
+     "hall_unity": [
+      -2.05,
+      1.52,
+      17.5
+     ],
+     "yaw_unity": -0.0,
+     "ids": "G2"
+    },
+    "INT_Door_L": {
+     "local_blender": [
+      -1.4,
+      -17.55,
+      0.0
+     ],
+     "rz_blender": 90.0,
+     "hall_blender": [
+      -1.4,
+      -17.55,
+      0.0
+     ],
+     "hall_unity": [
+      1.4,
+      0.0,
+      17.55
+     ],
+     "yaw_unity": -90.0,
+     "ids": "G2"
+    },
+    "INT_Door_R": {
+     "local_blender": [
+      1.4,
+      -17.55,
+      0.0
+     ],
+     "rz_blender": -90.0,
+     "hall_blender": [
+      1.4,
+      -17.55,
+      0.0
+     ],
+     "hall_unity": [
+      -1.4,
+      0.0,
+      17.55
+     ],
+     "yaw_unity": 90.0,
+     "ids": "G2"
+    },
+    "Magnifier": {
+     "local_blender": [
+      -8.87,
+      5.15,
+      1.156
+     ],
+     "rz_blender": -120.0,
+     "hall_blender": [
+      -8.87,
+      5.15,
+      1.156
+     ],
+     "hall_unity": [
+      8.87,
+      1.156,
+      -5.15
+     ],
+     "yaw_unity": 120.0,
+     "ids": "B2"
+    }
+   }
+  },
+  "ENV_Hide_Wall": {
+   "category": "Environments",
+   "space": "hall",
+   "objects": {
+    "ANCHOR_Brick_01_Out": {
+     "local_blender": [
+      0.0,
+      -0.712,
+      0.98
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.838,
+      13.6,
+      1.58
+     ],
+     "hall_unity": [
+      8.838,
+      1.58,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D2"
+    },
+    "ANCHOR_Brick_02_Out": {
+     "local_blender": [
+      0.0,
+      -0.712,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.838,
+      13.6,
+      1.5
+     ],
+     "hall_unity": [
+      8.838,
+      1.5,
+      -13.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_Brick_03_Out": {
+     "local_blender": [
+      0.0,
+      -0.712,
+      0.82
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.838,
+      13.6,
+      1.42
+     ],
+     "hall_unity": [
+      8.838,
+      1.42,
+      -13.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_Brick_04_Out": {
+     "local_blender": [
+      0.0,
+      -0.712,
+      0.74
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.838,
+      13.6,
+      1.34
+     ],
+     "hall_unity": [
+      8.838,
+      1.34,
+      -13.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_Brick_05_Out": {
+     "local_blender": [
+      0.0,
+      -0.712,
+      0.66
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.838,
+      13.6,
+      1.26
+     ],
+     "hall_unity": [
+      8.838,
+      1.26,
+      -13.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_Hide": {
+     "local_blender": [
+      0.0,
+      -0.15,
+      0.63
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.4,
+      13.6,
+      1.23
+     ],
+     "hall_unity": [
+      9.4,
+      1.23,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D3/E2/F3"
+    },
+    "ANCHOR_Table": {
+     "local_blender": [
+      0.0,
+      -0.72,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.83,
+      13.6,
+      0.6
+     ],
+     "hall_unity": [
+      8.83,
+      0.6,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D1"
+    },
+    "ANCHOR_Table_Push": {
+     "local_blender": [
+      -1.05,
+      -0.72,
+      0.0
+     ],
+     "rz_blender": -90.0,
+     "hall_blender": [
+      -8.83,
+      12.55,
+      0.6
+     ],
+     "hall_unity": [
+      8.83,
+      0.6,
+      -12.55
+     ],
+     "yaw_unity": 0.0,
+     "ids": "D1"
+    },
+    "ANCHOR_Table_Pushed": {
+     "local_blender": [
+      1.9,
+      -0.72,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.83,
+      15.5,
+      0.6
+     ],
+     "hall_unity": [
+      8.83,
+      0.6,
+      -15.5
+     ],
+     "yaw_unity": -90.0
+    },
+    "ANCHOR_Use": {
+     "local_blender": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.55,
+      13.6,
+      0.6
+     ],
+     "hall_unity": [
+      8.55,
+      0.6,
+      -13.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "FX_Dust": {
+     "local_blender": [
+      0.0,
+      -0.45,
+      0.82
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.1,
+      13.6,
+      1.42
+     ],
+     "hall_unity": [
+      9.1,
+      1.42,
+      -13.6
+     ],
+     "yaw_unity": -90.0
+    },
+    "INT_Brick_01": {
+     "local_blender": [
+      0.0,
+      -0.412,
+      0.98
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.138,
+      13.6,
+      1.58
+     ],
+     "hall_unity": [
+      9.138,
+      1.58,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D2/D4"
+    },
+    "INT_Brick_02": {
+     "local_blender": [
+      0.0,
+      -0.412,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.138,
+      13.6,
+      1.5
+     ],
+     "hall_unity": [
+      9.138,
+      1.5,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D2/D4"
+    },
+    "INT_Brick_03": {
+     "local_blender": [
+      0.0,
+      -0.412,
+      0.82
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.138,
+      13.6,
+      1.42
+     ],
+     "hall_unity": [
+      9.138,
+      1.42,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D2/D4"
+    },
+    "INT_Brick_04": {
+     "local_blender": [
+      0.0,
+      -0.412,
+      0.74
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.138,
+      13.6,
+      1.34
+     ],
+     "hall_unity": [
+      9.138,
+      1.34,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D2/D4"
+    },
+    "INT_Brick_05": {
+     "local_blender": [
+      0.0,
+      -0.412,
+      0.66
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -9.138,
+      13.6,
+      1.26
+     ],
+     "hall_unity": [
+      9.138,
+      1.26,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D2/D4"
+    },
+    "INT_Table": {
+     "local_blender": [
+      0.0,
+      -0.72,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.83,
+      13.6,
+      0.6
+     ],
+     "hall_unity": [
+      8.83,
+      0.6,
+      -13.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "D1"
+    }
+   }
+  },
+  "ENV_Hide_Well": {
+   "category": "Environments",
+   "space": "hall",
+   "objects": {
+    "ANCHOR_Bucket_Case": {
+     "local_blender": [
+      0.0,
+      -0.1,
+      0.13
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.3,
+      0.13
+     ],
+     "hall_unity": [
+      -0.0,
+      0.13,
+      -8.3
+     ],
+     "yaw_unity": -0.0,
+     "parent": "Bucket",
+     "ids": "E2/E3"
+    },
+    "ANCHOR_Climb_Down_Bottom": {
+     "local_blender": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.4,
+      -1.2
+     ],
+     "hall_unity": [
+      -0.0,
+      -1.2,
+      -8.4
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_Climb_Down_Top": {
+     "local_blender": [
+      0.0,
+      -0.2,
+      0.72
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.2,
+      0.72
+     ],
+     "hall_unity": [
+      -0.0,
+      0.72,
+      -8.2
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_Crank_Stand": {
+     "local_blender": [
+      1.12,
+      -0.45,
+      0.05
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      1.12,
+      7.95,
+      0.05
+     ],
+     "hall_unity": [
+      -1.12,
+      0.05,
+      -7.95
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E3"
+    },
+    "ANCHOR_Hide": {
+     "local_blender": [
+      0.0,
+      -0.645,
+      0.23
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      7.755,
+      0.23
+     ],
+     "hall_unity": [
+      -0.0,
+      0.23,
+      -7.755
+     ],
+     "yaw_unity": -0.0,
+     "ids": "D3/E2/F3"
+    },
+    "ANCHOR_Hide_Bucket": {
+     "local_blender": [
+      0.0,
+      -0.1,
+      0.15
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.3,
+      0.15
+     ],
+     "hall_unity": [
+      -0.0,
+      0.15,
+      -8.3
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_Hook": {
+     "local_blender": [
+      0.0,
+      0.4159,
+      -1.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.8158,
+      -1.0
+     ],
+     "hall_unity": [
+      -0.0,
+      -1.0,
+      -8.8158
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E4"
+    },
+    "ANCHOR_LidStone_Placed": {
+     "local_blender": [
+      0.25,
+      0.2,
+      0.85
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.25,
+      8.6,
+      0.85
+     ],
+     "hall_unity": [
+      -0.25,
+      0.85,
+      -8.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E5"
+    },
+    "ANCHOR_Lid_Closed": {
+     "local_blender": [
+      0.0,
+      0.0,
+      0.72
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.4,
+      0.72
+     ],
+     "hall_unity": [
+      -0.0,
+      0.72,
+      -8.4
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E5"
+    },
+    "ANCHOR_Lid_Stored": {
+     "local_blender": [
+      0.0,
+      0.95,
+      0.8
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      9.35,
+      0.8
+     ],
+     "hall_unity": [
+      -0.0,
+      0.8,
+      -9.35
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_Rope_Use": {
+     "local_blender": [
+      -0.9,
+      -0.75,
+      0.05
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -0.9,
+      7.65,
+      0.05
+     ],
+     "hall_unity": [
+      0.9,
+      0.05,
+      -7.65
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E1"
+    },
+    "ANCHOR_Use": {
+     "local_blender": [
+      0.0,
+      -1.4,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      7.0,
+      0.0
+     ],
+     "hall_unity": [
+      -0.0,
+      0.0,
+      -7.0
+     ],
+     "yaw_unity": -0.0
+    },
+    "Bucket": {
+     "local_blender": [
+      0.0,
+      -0.1,
+      0.43
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.3,
+      0.43
+     ],
+     "hall_unity": [
+      -0.0,
+      0.43,
+      -8.3
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Dust": {
+     "local_blender": [
+      0.0,
+      -0.8,
+      0.35
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      7.6,
+      0.35
+     ],
+     "hall_unity": [
+      -0.0,
+      0.35,
+      -7.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Water": {
+     "local_blender": [
+      0.0,
+      0.0,
+      -1.69
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.4,
+      -1.69
+     ],
+     "hall_unity": [
+      -0.0,
+      -1.69,
+      -8.4
+     ],
+     "yaw_unity": -0.0
+    },
+    "Hook": {
+     "local_blender": [
+      0.0,
+      0.4859,
+      -1.05
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.8858,
+      -1.05
+     ],
+     "hall_unity": [
+      -0.0,
+      -1.05,
+      -8.8858
+     ],
+     "yaw_unity": -0.0
+    },
+    "INT_Footholds": {
+     "local_blender": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.4,
+      0.0
+     ],
+     "hall_unity": [
+      -0.0,
+      0.0,
+      -8.4
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E4"
+    },
+    "INT_Lid": {
+     "local_blender": [
+      0.0,
+      0.95,
+      0.8
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      9.35,
+      0.8
+     ],
+     "hall_unity": [
+      -0.0,
+      0.8,
+      -9.35
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E5"
+    },
+    "INT_Rope": {
+     "local_blender": [
+      -0.9,
+      -0.12,
+      0.85
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -0.9,
+      8.28,
+      0.85
+     ],
+     "hall_unity": [
+      0.9,
+      0.85,
+      -8.28
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E1"
+    },
+    "Lid_Stone": {
+     "local_blender": [
+      0.95,
+      -0.95,
+      0.05
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.95,
+      7.45,
+      0.05
+     ],
+     "hall_unity": [
+      -0.95,
+      0.05,
+      -7.45
+     ],
+     "yaw_unity": -0.0,
+     "ids": "E5"
+    },
+    "Rope": {
+     "local_blender": [
+      0.0,
+      -0.1,
+      0.43
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.3,
+      0.43
+     ],
+     "hall_unity": [
+      -0.0,
+      0.43,
+      -8.3
+     ],
+     "yaw_unity": -0.0
+    },
+    "Windlass": {
+     "local_blender": [
+      0.0,
+      0.0,
+      1.05
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      8.4,
+      1.05
+     ],
+     "hall_unity": [
+      -0.0,
+      1.05,
+      -8.4
+     ],
+     "yaw_unity": -0.0
+    }
+   }
+  },
+  "ENV_Hide_Plaque": {
+   "category": "Environments",
+   "space": "hall",
+   "objects": {
+    "ANCHOR_Climb_Top": {
+     "local_blender": [
+      0.9,
+      -0.6,
+      1.7
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.9,
+      5.6,
+      2.6
+     ],
+     "hall_unity": [
+      -0.9,
+      2.6,
+      -5.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "F2/F3"
+    },
+    "ANCHOR_Hide": {
+     "local_blender": [
+      0.0,
+      -0.15,
+      3.1
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      6.05,
+      4.0
+     ],
+     "hall_unity": [
+      -0.0,
+      4.0,
+      -6.05
+     ],
+     "yaw_unity": -0.0,
+     "ids": "D3/E2/F3"
+    },
+    "ANCHOR_Ladder_Bottom": {
+     "local_blender": [
+      0.9,
+      -1.75,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.9,
+      4.45,
+      0.9
+     ],
+     "hall_unity": [
+      -0.9,
+      0.9,
+      -4.45
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_Ladder_Placed": {
+     "local_blender": [
+      0.9,
+      0.0,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.9,
+      6.2,
+      0.9
+     ],
+     "hall_unity": [
+      -0.9,
+      0.9,
+      -6.2
+     ],
+     "yaw_unity": -0.0,
+     "ids": "F1"
+    },
+    "ANCHOR_Ladder_Stored": {
+     "local_blender": [
+      -6.82,
+      -0.6,
+      0.0
+     ],
+     "rz_blender": 90.0,
+     "hall_blender": [
+      -6.82,
+      5.6,
+      0.9
+     ],
+     "hall_unity": [
+      6.82,
+      0.9,
+      -5.6
+     ],
+     "yaw_unity": -90.0,
+     "ids": "F1"
+    },
+    "ANCHOR_Use": {
+     "local_blender": [
+      0.9,
+      -1.6,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.9,
+      4.6,
+      0.9
+     ],
+     "hall_unity": [
+      -0.9,
+      0.9,
+      -4.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Dust": {
+     "local_blender": [
+      0.0,
+      -0.25,
+      3.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      5.95,
+      3.9
+     ],
+     "hall_unity": [
+      -0.0,
+      3.9,
+      -5.95
+     ],
+     "yaw_unity": -0.0
+    },
+    "INT_Plaque_Lift": {
+     "local_blender": [
+      0.0,
+      -0.3,
+      2.98
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      5.9,
+      3.88
+     ],
+     "hall_unity": [
+      -0.0,
+      3.88,
+      -5.9
+     ],
+     "yaw_unity": -0.0,
+     "parent": "Plaque",
+     "ids": "F2/F4"
+    }
+   }
+  },
+  "ENV_Shrine_Ruin_1941": {
+   "category": "Environments",
+   "space": "hall",
+   "objects": {
+    "ANCHOR_A4_RuinDesk": {
+     "local_blender": [
+      0.0,
+      13.5,
+      1.46
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      13.5,
+      1.46
+     ],
+     "hall_unity": [
+      -0.0,
+      1.46,
+      -13.5
+     ],
+     "yaw_unity": -0.0,
+     "ids": "H3"
+    },
+    "ANCHOR_A4_RuinDesk_Stand": {
+     "local_blender": [
+      0.0,
+      12.45,
+      0.6
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      12.45,
+      0.6
+     ],
+     "hall_unity": [
+      -0.0,
+      0.6,
+      -12.45
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_cam_ruin": {
+     "local_blender": [
+      6.0,
+      -4.0,
+      4.5
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      6.0,
+      -4.0,
+      4.5
+     ],
+     "hall_unity": [
+      -6.0,
+      4.5,
+      4.0
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_case": {
+     "local_blender": [
+      2.1,
+      2.6,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      2.1,
+      2.6,
+      0.9
+     ],
+     "hall_unity": [
+      -2.1,
+      0.9,
+      -2.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "H6"
+    },
+    "ANCHOR_search_letter": {
+     "local_blender": [
+      2.1,
+      2.6,
+      1.053
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      2.1,
+      2.6,
+      1.053
+     ],
+     "hall_unity": [
+      -2.1,
+      1.053,
+      -2.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "H5"
+    },
+    "ANCHOR_search_page_01": {
+     "local_blender": [
+      -2.4,
+      1.0,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -2.4,
+      1.0,
+      0.9
+     ],
+     "hall_unity": [
+      2.4,
+      0.9,
+      -1.0
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_02": {
+     "local_blender": [
+      0.9,
+      4.6,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.9,
+      4.6,
+      0.9
+     ],
+     "hall_unity": [
+      -0.9,
+      0.9,
+      -4.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_03": {
+     "local_blender": [
+      -4.6,
+      4.2,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -4.6,
+      4.2,
+      0.9
+     ],
+     "hall_unity": [
+      4.6,
+      0.9,
+      -4.2
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_04": {
+     "local_blender": [
+      3.6,
+      -0.9,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      3.6,
+      -0.9,
+      0.9
+     ],
+     "hall_unity": [
+      -3.6,
+      0.9,
+      0.9
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_05": {
+     "local_blender": [
+      -0.2,
+      -3.8,
+      0.9
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -0.2,
+      -3.8,
+      0.9
+     ],
+     "hall_unity": [
+      0.2,
+      0.9,
+      3.8
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_06": {
+     "local_blender": [
+      -5.8,
+      -8.4,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -5.8,
+      -8.4,
+      0.0
+     ],
+     "hall_unity": [
+      5.8,
+      0.0,
+      8.4
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_07": {
+     "local_blender": [
+      4.4,
+      -9.6,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      4.4,
+      -9.6,
+      0.0
+     ],
+     "hall_unity": [
+      -4.4,
+      0.0,
+      9.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_08": {
+     "local_blender": [
+      8.4,
+      -4.0,
+      0.35
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      8.4,
+      -4.0,
+      0.35
+     ],
+     "hall_unity": [
+      -8.4,
+      0.35,
+      4.0
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_09": {
+     "local_blender": [
+      -8.4,
+      3.5,
+      0.35
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -8.4,
+      3.5,
+      0.35
+     ],
+     "hall_unity": [
+      8.4,
+      0.35,
+      -3.5
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_10": {
+     "local_blender": [
+      1.2,
+      7.6,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      1.2,
+      7.6,
+      0.0
+     ],
+     "hall_unity": [
+      -1.2,
+      0.0,
+      -7.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_11": {
+     "local_blender": [
+      -4.2,
+      13.6,
+      0.6
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -4.2,
+      13.6,
+      0.6
+     ],
+     "hall_unity": [
+      4.2,
+      0.6,
+      -13.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_page_12": {
+     "local_blender": [
+      6.5,
+      16.2,
+      0.6
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      6.5,
+      16.2,
+      0.6
+     ],
+     "hall_unity": [
+      -6.5,
+      0.6,
+      -16.2
+     ],
+     "yaw_unity": -0.0
+    },
+    "ANCHOR_search_photo": {
+     "local_blender": [
+      -6.2,
+      16.6,
+      0.6
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -6.2,
+      16.6,
+      0.6
+     ],
+     "hall_unity": [
+      6.2,
+      0.6,
+      -16.6
+     ],
+     "yaw_unity": -0.0,
+     "ids": "H4"
+    },
+    "FX_Ash_01": {
+     "local_blender": [
+      0.3,
+      3.4,
+      0.98
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.3,
+      3.4,
+      0.98
+     ],
+     "hall_unity": [
+      -0.3,
+      0.98,
+      -3.4
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Ash_02": {
+     "local_blender": [
+      -1.6,
+      3.8,
+      0.98
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -1.6,
+      3.8,
+      0.98
+     ],
+     "hall_unity": [
+      1.6,
+      0.98,
+      -3.8
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Ash_03": {
+     "local_blender": [
+      2.6,
+      1.6,
+      0.98
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      2.6,
+      1.6,
+      0.98
+     ],
+     "hall_unity": [
+      -2.6,
+      0.98,
+      -1.6
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Dust_Gate": {
+     "local_blender": [
+      0.0,
+      -14.0,
+      2.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      -14.0,
+      2.0
+     ],
+     "hall_unity": [
+      -0.0,
+      2.0,
+      14.0
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Dust_Hall": {
+     "local_blender": [
+      -0.6,
+      2.4,
+      2.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -0.6,
+      2.4,
+      2.0
+     ],
+     "hall_unity": [
+      0.6,
+      2.0,
+      -2.4
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_Dust_Rear": {
+     "local_blender": [
+      0.0,
+      14.0,
+      2.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      14.0,
+      2.0
+     ],
+     "hall_unity": [
+      -0.0,
+      2.0,
+      -14.0
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_SnowFall": {
+     "local_blender": [
+      -0.6,
+      2.4,
+      9.0
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      -0.6,
+      2.4,
+      9.0
+     ],
+     "hall_unity": [
+      0.6,
+      9.0,
+      -2.4
+     ],
+     "yaw_unity": -0.0
+    },
+    "FX_SnowFall_2": {
+     "local_blender": [
+      0.0,
+      -8.5,
+      7.5
+     ],
+     "rz_blender": 0.0,
+     "hall_blender": [
+      0.0,
+      -8.5,
+      7.5
+     ],
+     "hall_unity": [
+      -0.0,
+      7.5,
+      8.5
+     ],
+     "yaw_unity": -0.0
+    }
+   }
+  },
+  "PROP_ScatteredPages": {
+   "category": "Props",
+   "space": "page-set local",
+   "objects": {
+    "ANCHOR_Pick_01": {
+     "local_blender": [
+      -0.6338,
+      -0.3964,
+      0.004
+     ],
+     "rz_blender": -120.09,
+     "unity": [
+      0.6338,
+      0.004,
+      0.3964
+     ],
+     "parent": "Page_01"
+    },
+    "ANCHOR_Pick_02": {
+     "local_blender": [
+      -0.2636,
+      -0.4934,
+      0.004
+     ],
+     "rz_blender": 134.91,
+     "unity": [
+      0.2636,
+      0.004,
+      0.4934
+     ],
+     "parent": "Page_02"
+    },
+    "ANCHOR_Pick_03": {
+     "local_blender": [
+      0.1761,
+      -0.3734,
+      0.004
+     ],
+     "rz_blender": -111.39,
+     "unity": [
+      -0.1761,
+      0.004,
+      0.3734
+     ],
+     "parent": "Page_03"
+    },
+    "ANCHOR_Pick_04": {
+     "local_blender": [
+      0.5662,
+      -0.392,
+      0.004
+     ],
+     "rz_blender": 121.32,
+     "unity": [
+      -0.5662,
+      0.004,
+      0.392
+     ],
+     "parent": "Page_04"
+    },
+    "ANCHOR_Pick_05": {
+     "local_blender": [
+      -0.6881,
+      -0.0115,
+      0.004
+     ],
+     "rz_blender": 48.63,
+     "unity": [
+      0.6881,
+      0.004,
+      0.0115
+     ],
+     "parent": "Page_05"
+    },
+    "ANCHOR_Pick_06": {
+     "local_blender": [
+      -0.2381,
+      0.0182,
+      0.004
+     ],
+     "rz_blender": 58.87,
+     "unity": [
+      0.2381,
+      0.004,
+      -0.0182
+     ],
+     "parent": "Page_06"
+    },
+    "ANCHOR_Pick_07": {
+     "local_blender": [
+      0.2395,
+      -0.0673,
+      0.004
+     ],
+     "rz_blender": 61.64,
+     "unity": [
+      -0.2395,
+      0.004,
+      0.0673
+     ],
+     "parent": "Page_07"
+    },
+    "ANCHOR_Pick_08": {
+     "local_blender": [
+      0.6774,
+      -0.0149,
+      0.004
+     ],
+     "rz_blender": 150.78,
+     "unity": [
+      -0.6774,
+      0.004,
+      0.0149
+     ],
+     "parent": "Page_08"
+    },
+    "ANCHOR_Pick_09": {
+     "local_blender": [
+      -0.6505,
+      0.4485,
+      0.004
+     ],
+     "rz_blender": -117.44,
+     "unity": [
+      0.6505,
+      0.004,
+      -0.4485
+     ],
+     "parent": "Page_09"
+    },
+    "ANCHOR_Pick_10": {
+     "local_blender": [
+      -0.2679,
+      0.3802,
+      0.004
+     ],
+     "rz_blender": 130.8,
+     "unity": [
+      0.2679,
+      0.004,
+      -0.3802
+     ],
+     "parent": "Page_10"
+    },
+    "ANCHOR_Pick_11": {
+     "local_blender": [
+      0.1932,
+      0.4608,
+      0.004
+     ],
+     "rz_blender": 36.94,
+     "unity": [
+      -0.1932,
+      0.004,
+      -0.4608
+     ],
+     "parent": "Page_11"
+    },
+    "ANCHOR_Pick_12": {
+     "local_blender": [
+      0.6375,
+      0.3717,
+      0.004
+     ],
+     "rz_blender": -109.48,
+     "unity": [
+      -0.6375,
+      0.004,
+      -0.3717
+     ],
+     "parent": "Page_12"
+    },
+    "PAGEID_J1_FL_03": {
+     "local_blender": [
+      0.1761,
+      -0.3734,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.1761,
+      0.002,
+      0.3734
+     ],
+     "parent": "Page_03"
+    },
+    "PAGEID_J1_XU_01": {
+     "local_blender": [
+      -0.6338,
+      -0.3964,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.6338,
+      0.002,
+      0.3964
+     ],
+     "parent": "Page_01"
+    },
+    "PAGEID_J1_XU_02": {
+     "local_blender": [
+      -0.2636,
+      -0.4934,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.2636,
+      0.002,
+      0.4934
+     ],
+     "parent": "Page_02"
+    },
+    "PAGEID_J2_TU_01": {
+     "local_blender": [
+      0.5662,
+      -0.392,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.5662,
+      0.002,
+      0.392
+     ],
+     "parent": "Page_04"
+    },
+    "PAGEID_J2_TU_06": {
+     "local_blender": [
+      -0.6881,
+      -0.0115,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.6881,
+      0.002,
+      0.0115
+     ],
+     "parent": "Page_05"
+    },
+    "PAGEID_J2_TU_12": {
+     "local_blender": [
+      -0.2381,
+      0.0182,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.2381,
+      0.002,
+      -0.0182
+     ],
+     "parent": "Page_06"
+    },
+    "PAGEID_J3_ZH_04": {
+     "local_blender": [
+      0.2395,
+      -0.0673,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.2395,
+      0.002,
+      0.0673
+     ],
+     "parent": "Page_07"
+    },
+    "PAGEID_J3_ZH_05": {
+     "local_blender": [
+      0.6774,
+      -0.0149,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.6774,
+      0.002,
+      0.0149
+     ],
+     "parent": "Page_08"
+    },
+    "PAGEID_J3_ZH_17": {
+     "local_blender": [
+      -0.6505,
+      0.4485,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.6505,
+      0.002,
+      -0.4485
+     ],
+     "parent": "Page_09"
+    },
+    "PAGEID_J4_GY_01": {
+     "local_blender": [
+      0.1932,
+      0.4608,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.1932,
+      0.002,
+      -0.4608
+     ],
+     "parent": "Page_11"
+    },
+    "PAGEID_J4_JT_02": {
+     "local_blender": [
+      -0.2679,
+      0.3802,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.2679,
+      0.002,
+      -0.3802
+     ],
+     "parent": "Page_10"
+    },
+    "PAGEID_J4_TM_09": {
+     "local_blender": [
+      0.6375,
+      0.3717,
+      0.002
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.6375,
+      0.002,
+      -0.3717
+     ],
+     "parent": "Page_12"
+    },
+    "Page_01": {
+     "local_blender": [
+      -0.6338,
+      -0.3964,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.6338,
+      0.0,
+      0.3964
+     ],
+     "page_id": "J1_XU_01",
+     "label": "卷一 譜序 第一葉",
+     "damage": "mud",
+     "ids": "H2/H3"
+    },
+    "Page_02": {
+     "local_blender": [
+      -0.2636,
+      -0.4934,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.2636,
+      0.0,
+      0.4934
+     ],
+     "page_id": "J1_XU_02",
+     "label": "卷一 譜序 第二葉",
+     "damage": "burnt",
+     "ids": "H2/H3"
+    },
+    "Page_03": {
+     "local_blender": [
+      0.1761,
+      -0.3734,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.1761,
+      0.0,
+      0.3734
+     ],
+     "page_id": "J1_FL_03",
+     "label": "卷一 凡例 第三葉",
+     "damage": "burnt",
+     "ids": "H2/H3"
+    },
+    "Page_04": {
+     "local_blender": [
+      0.5662,
+      -0.392,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.5662,
+      0.0,
+      0.392
+     ],
+     "page_id": "J2_TU_01",
+     "label": "卷二 世系圖 第一葉",
+     "damage": "mud",
+     "ids": "H2/H3"
+    },
+    "Page_05": {
+     "local_blender": [
+      -0.6881,
+      -0.0115,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.6881,
+      0.0,
+      0.0115
+     ],
+     "page_id": "J2_TU_06",
+     "label": "卷二 世系圖 第六葉",
+     "damage": "burnt+mud",
+     "ids": "H2/H3"
+    },
+    "Page_06": {
+     "local_blender": [
+      -0.2381,
+      0.0182,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.2381,
+      0.0,
+      -0.0182
+     ],
+     "page_id": "J2_TU_12",
+     "label": "卷二 世系圖 第十二葉",
+     "damage": "mud",
+     "ids": "H2/H3"
+    },
+    "Page_07": {
+     "local_blender": [
+      0.2395,
+      -0.0673,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.2395,
+      0.0,
+      0.0673
+     ],
+     "page_id": "J3_ZH_04",
+     "label": "卷三 行傳 第四葉（沛公）",
+     "damage": "burnt",
+     "ids": "H2/H3"
+    },
+    "Page_08": {
+     "local_blender": [
+      0.6774,
+      -0.0149,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.6774,
+      0.0,
+      0.0149
+     ],
+     "page_id": "J3_ZH_05",
+     "label": "卷三 行傳 第五葉（叔杲公）",
+     "damage": "burnt",
+     "ids": "H2/H3"
+    },
+    "Page_09": {
+     "local_blender": [
+      -0.6505,
+      0.4485,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.6505,
+      0.0,
+      -0.4485
+     ],
+     "page_id": "J3_ZH_17",
+     "label": "卷三 行傳 第十七葉",
+     "damage": "mud",
+     "ids": "H2/H3"
+    },
+    "Page_10": {
+     "local_blender": [
+      -0.2679,
+      0.3802,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      0.2679,
+      0.0,
+      -0.3802
+     ],
+     "page_id": "J4_JT_02",
+     "label": "卷四 祠產祭田 第二葉",
+     "damage": "burnt",
+     "ids": "H2/H3"
+    },
+    "Page_11": {
+     "local_blender": [
+      0.1932,
+      0.4608,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.1932,
+      0.0,
+      -0.4608
+     ],
+     "page_id": "J4_GY_01",
+     "label": "卷四 祠規 第一葉",
+     "damage": "burnt+mud",
+     "ids": "H2/H3"
+    },
+    "Page_12": {
+     "local_blender": [
+      0.6375,
+      0.3717,
+      0.0
+     ],
+     "rz_blender": 0.0,
+     "unity": [
+      -0.6375,
+      0.0,
+      -0.3717
+     ],
+     "page_id": "J4_TM_09",
+     "label": "卷四 民國重修題名 第九葉",
+     "damage": "mud",
+     "ids": "H2/H3"
+    }
+   }
+  }
+ }
+}

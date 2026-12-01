@@ -27,6 +27,9 @@
 ```text
 Project_rupu/            团结工程（Assets/ Packages/ ProjectSettings/ 入库，Library/ 等忽略）
   Assets/_Rupu/          管线脚本。源码在 Tools/unity_seed/，改源码后运行 Tools/mac/seed_unity_project.sh 同步
+  Assets/_Project/ Assets/第二幕/ Assets/第三幕/ Assets/Resources/Act1Audio/ Assets/Scenes/Act1_ROC.unity
+                         A 的玩法（源头是 A 的 Gitee 私库 llikunze/guardians-of-peace 的 `太平守望/`，令牌不入库）。
+                         同步时以 A 为准整目录覆盖（含 .meta，A 的场景按 A 的 GUID 引用脚本）；美术、_Rupu、ProjectSettings 以我方为准
   Assets/Art/<分类>/<资产名>/   FBX、贴图、材质、prefab
   Assets/Audio/{VO,SFX,BGM}/
 ArtSource/<分类>/<资产名>.blend   Blender 源文件（LFS），不要放进 Assets/
@@ -37,6 +40,9 @@ Docs/                    日常用法.md（给人看的操作手册）、asset_s
                          ming_buildings_house.md、ming_buildings_civic.md、建模缺口_完成情况.md（缺口清单逐节对照）
                          第二幕_策划对照与建模缺口.md（A 的第二幕对照）、act2_text.md、act2_site.md、act2_anim.md、act2_city_lod.md
                          第三幕_建模清单.md / .xlsx（第三幕派单与验收表）、act3_assets.md（第三幕补充建模的完成情况与接入说明）
+                         第三幕_守城_策划案_v1.md、入谱_第二幕_筑堡_策划案_v2.md、第二幕_DECISIONS.md、入谱_十结局完整历程.md、
+                         入谱_三幕对照与建模缺口总表_2026-11-30.md、入谱_第四幕_藏谱_策划案_v1.md、入谱_第四幕_建模与场景方案_v1.md、
+                         act4_assets.md（第四幕建模完成情况与接入说明）
                          策划/文本：入谱_第二幕_筑堡_策划案_v1.md、入谱_第一幕_人物文本.md、入谱_美术建模清单.md、
                          入谱_当前建模缺口清单.md、第一幕_队友README.md
   Docs/private/          原始策划案 PDF、B 执行手册（只读原件，同样公开入库）
@@ -97,7 +103,7 @@ Tools/mac/serve_build.sh               # 在 VMware 内网发布 zip，VM 里用
 - 程序化白模由 `Tools/blender/build_yongchang.py` 生成，已存在的 .blend 默认跳过（保护手改）；`--force` 会覆盖。
 - 碰撞约定：`COL_*` 只做碰撞，`NOCOL_*` 不加碰撞。
 - 人物（见 Docs/characters.md）：`Tools/blender/rupu_char.py` 程序化生成，骨骼用团结 Humanoid 标准名；共用动画 `CH_WangYan_1941@Idle/Walk/Run` + 控制器 `AC_Humanoid_Locomotion`（Speed 参数）；场景摆放在 `era_kits.json` 的 `cast`。
-- 各幕生成模块（每幕一个文件，由 build_yongchang.py 统一导入）：`rupu_act1p1` `rupu_ming_house` `rupu_ming_civic` `rupu_act2` `rupu_enemy` `rupu_act45`；第二幕补缺口另有 `rupu_a2_sand/text/site/anim/city`（排在后面，同名配方覆盖＝包装已有资产；包装时从 `build_yongchang.RECIPES` 取原配方，不要直接调原模块函数）；第三幕补缺口是 `rupu_a3_cast/props/env/text`（见 Docs/act3_assets.md，预览图 `rupu_a3_shots.py`）；明代建筑导出时自动生成 LOD（`--no-lod` 关）；人物扩展用 `rupu_char` 的 `HAIR_HOOKS/EXTRA_HOOKS/GESTURE_HOOKS`，不必改 rupu_char.py。共用动作自动收进 `AC_Humanoid_Locomotion`；敌人/Boss 动作在 `AC_Combat`（`RupuCharacters.ControllersCLI`）。
+- 各幕生成模块（每幕一个文件，由 build_yongchang.py 统一导入）：`rupu_act1p1` `rupu_ming_house` `rupu_ming_civic` `rupu_act2` `rupu_enemy` `rupu_act45`；第二幕补缺口另有 `rupu_a2_sand/text/site/anim/city`（排在后面，同名配方覆盖＝包装已有资产；包装时从 `build_yongchang.RECIPES` 取原配方，不要直接调原模块函数）；第三幕补缺口是 `rupu_a3_cast/props/env/text`（见 Docs/act3_assets.md，预览图 `rupu_a3_shots.py`）；第四幕是 `rupu_a4_props/env/cast/text`（见 Docs/act4_assets.md；藏点/破祠/散页由 `rupu_a4_env` 包装原配方，锚点导出到 `Data/act4_anchors.json`，用 `rupu_a4_env.py -- --anchors` 重生成，不手改）；明代建筑导出时自动生成 LOD（`--no-lod` 关）；人物扩展用 `rupu_char` 的 `HAIR_HOOKS/EXTRA_HOOKS/GESTURE_HOOKS`，不必改 rupu_char.py。共用动作自动收进 `AC_Humanoid_Locomotion`；敌人/Boss 动作在 `AC_Combat`（`RupuCharacters.ControllersCLI`）。
 - 第一幕（见 Docs/act1_assets.md）：道具/街市 `Tools/blender/rupu_act1.py`；共用动作 `CH_WangYan_1941@<动作>` 是控制器里的同名状态，脚本 `CrossFade` 进入；NPC 挂 `Act1ClanActor`；特效 `RupuVfx`（`PF_VFX_*`，URP 粒子材质存成资产）；场景 `Act1RocSceneBuilder.Create`。人形动作片段的根运动一律烘进姿势。
 
 ## 注意事项（踩过的坑）

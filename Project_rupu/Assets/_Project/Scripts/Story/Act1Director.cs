@@ -36,6 +36,7 @@ namespace Rupu
         public Act1Interactable flagPoint;
         public Act1Interactable clanPoint;
         public Act1Interactable memorialPoint;
+        public Act1Interactable pagesInteractable;
         public Transform pagesPoint;
         public List<Act1Interactable> factionPoints = new List<Act1Interactable>();
         public Transform[] factionActors;
@@ -65,6 +66,7 @@ namespace Rupu
         private bool streetNarrationShown;
         private Transform guideTarget;
         private string guideLabel = "";
+        private static int guideFrame = -1;
         private bool eventBlock;
         private float fade;
         private string banner = "";
@@ -95,6 +97,17 @@ namespace Rupu
             ShowDialogue(title, body, onDone);
         }
 
+        public bool CanInteract(string id)
+        {
+            if (dialogueActive || eventBlock) return false;
+            if (id == "clan") return stage == Stage.Clan && clanPoint != null && clanPoint.gameObject.activeInHierarchy;
+            if (id == "memorial") return stage == Stage.Memorial && memorialPoint != null && memorialPoint.gameObject.activeInHierarchy;
+            if (id == "pages") return stage == Stage.Pages && pagesInteractable != null && pagesInteractable.gameObject.activeInHierarchy;
+            if (id != null && id.StartsWith("faction_")) return stage == Stage.Factions && !talked.Contains(id);
+            if (id == "flag") return stage == Stage.Street && flagPoint != null && flagPoint.gameObject.activeInHierarchy;
+            return false;
+        }
+
         private void Start()
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -106,6 +119,7 @@ namespace Rupu
             if (flagPoint != null) flagPoint.gameObject.SetActive(false);
             if (clanPoint != null) clanPoint.gameObject.SetActive(false);
             if (memorialPoint != null) memorialPoint.gameObject.SetActive(false);
+            if (pagesInteractable != null) pagesInteractable.gameObject.SetActive(false);
             if (shrineOfficer != null) shrineOfficer.gameObject.SetActive(false);
             if (shrineGuards != null)
             {
@@ -151,7 +165,7 @@ namespace Rupu
                 : clanPoint != null
                     ? clanPoint.transform.position + Vector3.forward * 2f
                     : start + Vector3.forward * 10f;
-            target.y = start.y;
+            target.y = elderStop != null ? elderStop.position.y : start.y;
             if (player != null) player.LookAt(target + Vector3.up * 1.5f, 3f);
 
             float t = 0f;
@@ -214,6 +228,12 @@ namespace Rupu
         {
             UpdateGuideTarget();
 
+            // 防止旧场景/旧状态把该出现的点漏掉：到阶段就强制唤醒。
+            if (stage == Stage.Memorial && memorialPoint != null && !memorialPoint.gameObject.activeInHierarchy)
+                memorialPoint.gameObject.SetActive(true);
+            if (stage == Stage.Pages && pagesInteractable != null && !pagesInteractable.gameObject.activeInHierarchy)
+                pagesInteractable.gameObject.SetActive(true);
+
             if (dialogueActive && Input.GetKeyDown(KeyCode.Space))
             {
                 if (voice == null || !voice.IsSpeaking) AdvanceDialogue();
@@ -241,6 +261,11 @@ namespace Rupu
             if (stage == Stage.Ended && Input.GetKeyDown(KeyCode.R))
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+            if (stage == Stage.Ended && Input.GetKeyDown(KeyCode.T))
+            {
+                CampaignProgress.MarkAct1Complete(talked.Count);
+                SceneManager.LoadScene(CampaignProgress.Act2Scene);
             }
         }
 
@@ -421,6 +446,7 @@ namespace Rupu
             {
                 stage = Stage.Pages;
                 Objective = "进祠堂，把半本族谱放上供桌";
+                if (pagesInteractable != null) pagesInteractable.gameObject.SetActive(true);
                 yield break;
             }
 
@@ -467,6 +493,7 @@ namespace Rupu
 
             stage = Stage.Pages;
             Objective = "进祠堂，把半本族谱放上供桌";
+            if (pagesInteractable != null) pagesInteractable.gameObject.SetActive(true);
             Debug.Log("[Act1] 日本军官离开，残谱拼合解锁");
         }
 
@@ -650,7 +677,18 @@ namespace Rupu
             stage = Stage.Ended;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            CampaignProgress.MarkAct1Complete(talked.Count);
             Debug.Log("[Act1] 第一幕完成：归堡");
+        }
+
+        private static string DirectionArrow(float screenX, float screenY)
+        {
+            float angle = Mathf.Atan2(screenY - Screen.height * 0.5f, screenX - Screen.width * 0.5f) * Mathf.Rad2Deg;
+            int index = Mathf.RoundToInt(angle / 45f);
+            if (index < 0) index += 8;
+            index %= 8;
+            string[] arrows = { "→", "↘", "↓", "↙", "←", "↖", "↑", "↗" };
+            return arrows[index];
         }
 
         private void OnGUI()
@@ -677,30 +715,34 @@ namespace Rupu
                 GUI.Label(new Rect(0f, Screen.height - 120f, Screen.width, 34f), argumentText, bannerStyle);
             }
 
-            if (!dialogueActive && guideTarget != null && stage != Stage.Fading && stage != Stage.Ended)
+            if (!dialogueActive && guideTarget != null && stage != Stage.Fading && stage != Stage.Ended
+                && Event.current.type == EventType.Repaint && guideFrame != Time.frameCount)
             {
                 Camera mainCamera = Camera.main;
                 if (mainCamera != null)
                 {
+                    guideFrame = Time.frameCount;
                     Vector3 world = guideTarget.position + Vector3.up * 2f;
-                    Vector3 screen = mainCamera.WorldToScreenPoint(world);
-                    float distance = player != null ? Vector3.Distance(player.transform.position, guideTarget.position) : 0f;
-                    float x = screen.x;
-                    float y = Screen.height - screen.y;
-                    bool visible = screen.z > 0f && x > 80f && x < Screen.width - 80f && y > 90f && y < Screen.height - 90f;
-                    if (!visible)
+                    Vector3 viewport = mainCamera.WorldToViewportPoint(world);
+                    bool behind = viewport.z <= 0f;
+                    if (behind)
                     {
-                        x = Mathf.Clamp(x, 90f, Screen.width - 90f);
-                        y = screen.z > 0f ? Mathf.Clamp(y, 100f, Screen.height - 100f) : 130f;
+                        viewport.x = 1f - viewport.x;
+                        viewport.y = 1f - viewport.y;
                     }
-                    string guide = visible
-                        ? $"{guideLabel}  {distance:0}m"
-                        : $"↑ {guideLabel}  {distance:0}m";
-                    Rect label = new Rect(x - 120f, y - 16f, 240f, 30f);
-                    GUI.color = new Color(0.04f, 0.03f, 0.02f, 0.72f);
+                    float rawX = viewport.x * Screen.width;
+                    float rawY = (1f - viewport.y) * Screen.height;
+                    bool visible = !behind && rawX > 80f && rawX < Screen.width - 80f && rawY > 90f && rawY < Screen.height - 90f;
+                    float x = Mathf.Clamp(rawX, 110f, Screen.width - 110f);
+                    float y = Mathf.Clamp(rawY, 105f, Screen.height - 105f);
+                    float distance = player != null ? Vector3.Distance(player.transform.position, guideTarget.position) : 0f;
+                    string arrow = DirectionArrow(rawX, rawY);
+                    string guide = visible ? $"{guideLabel}  {distance:0}m" : $"{arrow} {guideLabel}  {distance:0}m";
+                    Rect label = new Rect(x - 140f, y - 18f, 280f, 34f);
+                    GUI.color = new Color(0.03f, 0.025f, 0.02f, 0.86f);
                     GUI.DrawTexture(label, Texture2D.whiteTexture);
                     GUI.color = Color.white;
-                    GUI.Label(new Rect(label.x + 8f, label.y + 4f, 224f, 24f), guide, objectiveStyle);
+                    GUI.Label(new Rect(label.x + 10f, label.y + 6f, 260f, 26f), guide, objectiveStyle);
                 }
             }
 
@@ -728,7 +770,7 @@ namespace Rupu
 
                 if (showEndCard)
                 {
-                    GUI.Label(new Rect(0f, Screen.height / 2f + 46f, Screen.width, 30f), "按 R 重看第一幕", bodyStyle);
+                    GUI.Label(new Rect(0f, Screen.height / 2f + 46f, Screen.width, 30f), "按 T 进入第二幕 · 筑堡　　R 重看第一幕", bodyStyle);
                 }
             }
         }
@@ -759,6 +801,37 @@ namespace Rupu
             bannerStyle.fontStyle = FontStyle.Bold;
             bannerStyle.alignment = TextAnchor.MiddleCenter;
             bannerStyle.normal.textColor = new Color(0.92f, 0.84f, 0.66f);
+        }
+    }
+
+    /// <summary>三幕串关的极简进度：不依赖旧场景静态状态，换场景后仍能知道上一幕完成到哪。</summary>
+    public static class CampaignProgress
+    {
+        public const string Act1Scene = "Act1_ROC";
+        public const string Act2Scene = "Act2_1560";
+        public const string Act3Scene = "Act3_1560";
+        public const string Act4Scene = "Act4_1941"; // [B] Act4 hook
+
+        public static bool Act1Complete;
+        public static bool Act2Complete;
+        public static int Act1FactionsTalked;
+
+        public static void MarkAct1Complete(int factionsTalked)
+        {
+            Act1Complete = true;
+            Act1FactionsTalked = factionsTalked;
+        }
+
+        public static void MarkAct2Complete()
+        {
+            Act2Complete = true;
+        }
+
+        public static void ResetAll()
+        {
+            Act1Complete = false;
+            Act2Complete = false;
+            Act1FactionsTalked = 0;
         }
     }
 }

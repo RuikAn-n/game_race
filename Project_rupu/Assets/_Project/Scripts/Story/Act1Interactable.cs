@@ -28,7 +28,7 @@ namespace Rupu
         private void Update()
         {
             if (consumed || player == null || director == null) return;
-            if (director.BlocksMovement) { progress = 0f; return; }
+            if (director.BlocksMovement || !director.CanInteract(id)) { progress = 0f; return; }
 
             inRange = Vector3.Distance(player.transform.position, transform.position) <= radius;
             if (!inRange)
@@ -42,6 +42,7 @@ namespace Rupu
                 progress += Time.deltaTime;
                 if (progress >= holdDuration)
                 {
+                    if (!director.CanInteract(id)) { progress = 0f; return; }
                     consumed = true;
                     progress = 0f;
                     director.CompleteInteraction(id);
@@ -55,7 +56,7 @@ namespace Rupu
 
         private void OnGUI()
         {
-            if (consumed || director == null || director.BlocksMovement) return;
+            if (consumed || director == null || director.BlocksMovement || !director.CanInteract(id)) return;
             if (!inRange) return;
 
             EnsureStyles();

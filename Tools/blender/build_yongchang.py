@@ -1052,6 +1052,10 @@ for _m in ("rupu_a2_sand", "rupu_a2_text", "rupu_a2_site", "rupu_a2_anim", "rupu
 for _m in ("rupu_a3_cast", "rupu_a3_props", "rupu_a3_env", "rupu_a3_text"):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")):
         RECIPES.update(importlib.import_module(_m).recipes())
+# 第四幕补缺口（Docs/入谱_第四幕_建模与场景方案_v1.md）：道具、藏点/破祠改造、人物/动作、文字贴图（文字模块排最后）
+for _m in ("rupu_a4_props", "rupu_a4_env", "rupu_a4_cast", "rupu_a4_text"):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")):
+        RECIPES.update(importlib.import_module(_m).recipes())
 
 
 # ====================================================================== 驱动

@@ -109,6 +109,7 @@ namespace Rupu.EditorTools
             director.flagPoint = null;
             director.clanPoint = clan.GetComponent<Act1Interactable>();
             director.memorialPoint = memorial.GetComponent<Act1Interactable>();
+            director.pagesInteractable = pages.GetComponent<Act1Interactable>();
             director.pagesPoint = pages.transform;
             director.factionPoints.Add(jiao.GetComponent<Act1Interactable>());
             director.factionPoints.Add(shao.GetComponent<Act1Interactable>());
@@ -206,8 +207,9 @@ namespace Rupu.EditorTools
 
             s.pagesPoint = A("pages_join");
             s.prayPoint = A("pray");
-            s.clanPoint = A("courtyard_kin");
-            s.elderStop = A("elder_lead");
+            // 族老要把王砚带进正厅里面，不再停在院子/门口。
+            s.clanPoint = Ground(new Vector3(s.prayPoint.x, 0f, s.prayPoint.z - 3.2f));
+            s.elderStop = Ground(new Vector3(s.prayPoint.x - 1.5f, 0f, s.prayPoint.z - 2.0f));
             s.leaderStart = A("wangbingzhi");
             s.officer = A("officer");
             s.soldierL = A("soldier_L");
@@ -327,14 +329,14 @@ namespace Rupu.EditorTools
         // ==================================================================== 街市
         static void BuildStreet(Act1Director director, Act1Player walker, Material lip, Material stone)
         {
-            // ---- 主街（通市门—横街，x 1~7）：日本兵欺压小贩，军官拔刀盘问王砚
+            // ---- 出祠门盘问：王砚刚出祠堂就被日军扣下（盘问点贴近门口）
             GameObject street = new GameObject("StreetEvent");
             street.transform.SetParent(story, false);
-            street.transform.position = new Vector3(2f, 0f, 40f);
+            street.transform.position = new Vector3(-20f, 0f, 24f);
             Act1StreetEvent streetEvent = street.AddComponent<Act1StreetEvent>();
-            GameObject streetOfficer = Npc("NPC_JpOfficer", "StreetOfficer_日本军官", new Vector3(8f, 0f, 40f), 270f, "日本军官", false);
-            GameObject streetBully = Npc("NPC_JpSoldier_B", "StreetBully_日本兵", new Vector3(0f, 0f, 42f), 270f, "日本兵", false);
-            GameObject vendor = Npc("NPC_VendorVeg", "Vendor_菜贩", new Vector3(-4f, 0f, 41f), 90f, "小贩", false);
+            GameObject streetOfficer = Npc("NPC_JpOfficer", "StreetOfficer_日本军官", new Vector3(-17.5f, 0f, 26f), 270f, "日本军官", false);
+            GameObject streetBully = Npc("NPC_JpSoldier_B", "StreetBully_日本兵", new Vector3(-16.5f, 0f, 27.5f), 270f, "日本兵", false);
+            GameObject vendor = Npc("NPC_VendorVeg", "Vendor_菜贩", new Vector3(-19f, 0f, 27.5f), 90f, "小贩", false);
             Prop("ENV_VendorStall_Veg", new Vector3(-2.3f, 0f, 37.6f), 90f, true);
             Prop("PROP_BambooBaskets", new Vector3(-2.6f, 0f, 35.3f), 30f, false);
             GameObject goods = LoadModel($"{Props}/PROP_VendorGoods/PROP_VendorGoods.fbx", story, new Vector3(-3.2f, 0f, 42.4f), Quaternion.Euler(0f, 90f, 0f));
@@ -347,14 +349,17 @@ namespace Rupu.EditorTools
             streetEvent.vendor = vendor.transform;
             streetEvent.basket = basket != null ? basket.gameObject : Box(story, "Basket", new Vector3(-4f, 0.25f, 42f), new Vector3(0.7f, 0.4f, 0.7f), lip);
             streetEvent.sword = sword;
-            streetEvent.triggerPoint = Marker("StreetTrigger", new Vector3(2f, 1f, 40f));
+            streetEvent.triggerPoint = Marker("StreetTrigger", new Vector3(-20f, 1f, 24f));
             streetEvent.triggerRadius = 4f;
-            streetEvent.officerStop = new Vector3(1.6f, 0f, 40.4f);
+            streetEvent.officerStop = new Vector3(-19f, 0f, 24.8f);
             streetEvent.bystanders = new[]
             {
-                Actor(Npc("NPC_TownWoman", "Town_妇女", new Vector3(-2.2f, 0f, 45.2f), 120f, null, false, "WatchLoop")),
-                Actor(Npc("NPC_TownOldMan", "Town_老汉", new Vector3(7.0f, 0f, 46.0f), 230f, null, false, "WatchLoop")),
+                Actor(Npc("NPC_TownWoman", "Town_妇女", new Vector3(-22f, 0f, 27f), 120f, null, false, "WatchLoop")),
+                Actor(Npc("NPC_TownOldMan", "Town_老汉", new Vector3(-17f, 0f, 29f), 230f, null, false, "WatchLoop")),
             };
+            AddStreetAmbience(new Vector3(32f, 0f, 40f), director, walker);
+            AddStreetAmbience(new Vector3(62f, 0f, 43f), director, walker);
+            AddStreetAmbience(new Vector3(86f, 0f, 38f), director, walker);
             // 主街巡逻兵（Act1Patrol 沿 z 来回走）
             GameObject patrol = Npc("NPC_JpSoldier_C", "Patrol_巡逻兵", new Vector3(5.6f, 0f, 30f), 0f, null, false);
             Act1Patrol walk = patrol.AddComponent<Act1Patrol>();
@@ -441,6 +446,16 @@ namespace Rupu.EditorTools
         }
 
         /// <summary>军刀拿在军官右手（先藏起来，拔刀时出现）。</summary>
+        static void AddStreetAmbience(Vector3 position, Act1Director director, Act1Player player)
+        {
+            GameObject go = new GameObject("StreetAmbience");
+            go.transform.SetParent(story, false);
+            go.transform.position = position;
+            Act1StreetAmbience ambience = go.AddComponent<Act1StreetAmbience>();
+            ambience.director = director;
+            ambience.player = player;
+        }
+
         static GameObject AttachSword(GameObject officer, Material fallback)
         {
             Animator an = officer != null ? officer.GetComponentInChildren<Animator>() : null;

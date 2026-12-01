@@ -1,0 +1,28 @@
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Rupu.EditorTools
+{
+    [InitializeOnLoad]
+    public static class AutoOpenAct1
+    {
+        static AutoOpenAct1()
+        {
+            EditorApplication.delayCall += TryOpen;
+        }
+
+        private static void TryOpen()
+        {
+            if (EditorApplication.isPlaying) return;
+            Scene active = SceneManager.GetActiveScene();
+            if (!string.IsNullOrEmpty(active.path)) return;
+            if (!System.IO.File.Exists("Assets/Scenes/Act1_ROC.unity")) return;
+            EditorSceneManager.OpenScene("Assets/Scenes/Act1_ROC.unity");
+            Debug.Log("[Act1] 自动打开 Act1_ROC");
+        }
+    }
+}
+#endif

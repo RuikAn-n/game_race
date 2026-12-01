@@ -679,6 +679,403 @@
   "CH_WangYan_1941@A3_ElderBook": {
    "events": [],
    "loop": false
+  },
+  "CH_WangYan_1941@A4_WashHands": {
+   "events": [
+    [
+     "Splash",
+     12
+    ],
+    [
+     "Splash",
+     30
+    ],
+    [
+     "Grab",
+     44
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_LightIncense": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Ignite",
+     18
+    ],
+    [
+     "Plant",
+     40
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_TakeBook": {
+   "events": [
+    [
+     "Grab",
+     12
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_OpenBook": {
+   "events": [
+    [
+     "PageTurn",
+     20
+    ],
+    [
+     "Grab",
+     30
+    ],
+    [
+     "Plant",
+     36
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_TurnPage": {
+   "events": [
+    [
+     "PageTurn",
+     14
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_InspectPageLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4_BrushPaste": {
+   "events": [
+    [
+     "Grab",
+     6
+    ],
+    [
+     "Plant",
+     32
+    ],
+    [
+     "Grab",
+     38
+    ],
+    [
+     "Plant",
+     44
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_PressPage": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Plant",
+     22
+    ],
+    [
+     "PryEffort",
+     28
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_StitchBook": {
+   "events": [
+    [
+     "Stitch",
+     10
+    ],
+    [
+     "Stitch",
+     20
+    ],
+    [
+     "Stitch",
+     34
+    ],
+    [
+     "Stitch",
+     48
+    ],
+    [
+     "Stitch",
+     58
+    ],
+    [
+     "Tie",
+     66
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_WriteTitleLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4_Seal": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Stamp",
+     30
+    ],
+    [
+     "Plant",
+     44
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_WrapCloth": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Tie",
+     42
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_PullBrick": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "PryEffort",
+     14
+    ],
+    [
+     "Plant",
+     28
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_ClimbLadderLoop": {
+   "events": [
+    [
+     "Footstep",
+     0
+    ],
+    [
+     "Footstep",
+     24
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4_LiftPlaque": {
+   "events": [
+    [
+     "Grab",
+     10
+    ],
+    [
+     "PryEffort",
+     18
+    ],
+    [
+     "Plant",
+     38
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4_LowerBucketLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4_SearchRubbleLoop": {
+   "events": [
+    [
+     "Grab",
+     0
+    ],
+    [
+     "Plant",
+     16
+    ],
+    [
+     "Grab",
+     24
+    ],
+    [
+     "PryEffort",
+     32
+    ],
+    [
+     "Plant",
+     40
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4_PickPage": {
+   "events": [
+    [
+     "Grab",
+     12
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4E_HoldLampLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4E_FlipLedger": {
+   "events": [
+    [
+     "PageTurn",
+     24
+    ],
+    [
+     "PageTurn",
+     34
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4E_Seal": {
+   "events": [
+    [
+     "Stamp",
+     16
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4E_PointHide": {
+   "events": []
+  },
+  "CH_WangYan_1941@A4E_CloseDoor": {
+   "events": [
+    [
+     "Plant",
+     18
+    ],
+    [
+     "Plant",
+     38
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4J_EnterDoor": {
+   "events": [
+    [
+     "PryEffort",
+     12
+    ],
+    [
+     "Footstep",
+     20
+    ],
+    [
+     "Footstep",
+     28
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4J_FlashSweepLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4J_FlipBook": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "PageTurn",
+     22
+    ],
+    [
+     "PageTurn",
+     28
+    ],
+    [
+     "Plant",
+     38
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4J_FlipTable": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "PryEffort",
+     18
+    ],
+    [
+     "Plant",
+     26
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4J_ListenWallLoop": {
+   "events": [
+    [
+     "Knock",
+     12
+    ],
+    [
+     "Knock",
+     20
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4J_PasteSeal": {
+   "events": [
+    [
+     "Plant",
+     16
+    ],
+    [
+     "Plant",
+     28
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4J_LookUpPlaque": {
+   "events": []
+  },
+  "CH_WangYan_1941@A4J_Leave": {
+   "events": [
+    [
+     "Footstep",
+     20
+    ],
+    [
+     "Footstep",
+     30
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A4C_PanicLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4C_HideLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4C_HugChestLoop": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A4C_CryLoop": {
+   "events": [],
+   "loop": true
   }
  }
 }

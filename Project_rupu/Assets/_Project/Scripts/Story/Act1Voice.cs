@@ -31,10 +31,11 @@ namespace Rupu
                 else if (body != null && body.Contains("跟我来")) key = "elder_lead";
                 else if (body != null && body.Contains("别听他们吵")) key = "elder_incense";
                 else if (body != null && body.Contains("父亲的位置")) key = "elder_memorial";
+                else if (body != null && body.Contains("上面供奉")) key = "elder_memorial";
                 else if (body != null && body.Contains("谱在，人就在")) key = "elder_keep";
                 else if (body != null && body.Contains("孩子刚回来")) key = "elder_protect";
                 else if (body != null && body.Contains("容我们商量")) key = "elder_plead";
-                else key = "elder";
+                // 没有精确匹配时不播旧音频，避免“字幕一句、配音另一句”。
             }
             else if (title == "王秉之")
             {
@@ -43,10 +44,18 @@ namespace Rupu
                 else if (body != null && body.Contains("谱是王氏的根")) key = "leader_response";
                 else if (body != null && body.Contains("谱是王氏的")) key = "leader_refuse";
                 else if (body != null && body.Contains("不必商量")) key = "leader_firm";
-                else key = "leader";
+                // 没有精确匹配时不播旧音频。
             }
-            else if (title == "日本兵") key = "insult";
-            else if (title == "小贩") key = "cry";
+            else if (title == "日本兵")
+            {
+                if (body != null && body.Contains("良民证")) key = "insult2";
+                else key = "insult";
+            }
+            else if (title == "小贩")
+            {
+                if (body != null && (body.Contains("别打") || body.Contains("良民证"))) key = "cry2";
+                else key = "cry";
+            }
             else if (title == "日本军官")
             {
                 if (body != null && body.Contains("你就是王砚")) key = "officer_identify";
@@ -56,9 +65,26 @@ namespace Rupu
                 else if (body != null && body.Contains("烧掉整座")) key = "officer_burn";
                 else if (body != null && body.Contains("文化")) key = "officer_threat";
                 else if (body != null && body.Contains("别多事")) key = "dismiss";
-                else key = "officer";
+                // 没有精确匹配时不播旧音频。
             }
-            else if (title == "王砚") key = body != null && body.Contains("王家的人") ? "wang_street" : "wang";
+            else if (title == "王砚")
+            {
+                if (body != null && body.Contains("王家的人")) key = "wang_street";
+                else if (body != null && body.Contains("爹，我回来了")) key = "wang_father";
+                else if (body != null && body.Contains("我记得")) key = "wang_remember";
+                else if (body != null && body.Contains("三张散页")) key = "wang_pages";
+                else if (body != null && body.Contains("旗杆斜倒")) key = "wang_flag";
+            }
+            else if (title == "旁白")
+            {
+                if (body != null && body.Contains("1941年4月19日")) key = "narration_open";
+                else if (body != null && body.Contains("你走出祠堂院门")) key = "narration_street";
+                else if (body != null && body.Contains("街尾的铺子")) key = "narration_fire";
+                else if (body != null && body.Contains("军官转身")) key = "narration_officer_leave";
+                else if (body != null && body.Contains("族里有人说他投了日本人")) key = "narration_father";
+                else if (body != null && body.Contains("话音未落")) key = "narration_boots";
+            }
+            else if (title == "街坊") key = "narration_door";
 
             if (string.IsNullOrEmpty(key))
             {

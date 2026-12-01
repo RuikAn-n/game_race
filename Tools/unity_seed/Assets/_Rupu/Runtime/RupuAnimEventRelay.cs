@@ -39,5 +39,11 @@ namespace Rupu
         public void PryEffort() => Raise(nameof(PryEffort));
         public void BeamFall() => Raise(nameof(BeamFall));
         public void Sleeve() => Raise(nameof(Sleeve));
+        // 第四幕（藏谱，Docs/act4_assets.md）
+        public void PageTurn() => Raise(nameof(PageTurn));
+        public void Stitch() => Raise(nameof(Stitch));
+        public void Tie() => Raise(nameof(Tie));
+        public void Stamp() => Raise(nameof(Stamp));
+        public void Knock() => Raise(nameof(Knock));
     }
 }
