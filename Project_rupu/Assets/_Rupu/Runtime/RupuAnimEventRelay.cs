@@ -45,5 +45,10 @@ namespace Rupu
         public void Tie() => Raise(nameof(Tie));
         public void Stamp() => Raise(nameof(Stamp));
         public void Knock() => Raise(nameof(Knock));
+        // 第五幕（Data/anim_events.json 的 A5_* 片段）
+        public void Gong() => Raise(nameof(Gong));
+        public void Brush() => Raise(nameof(Brush));
+        public void Needle() => Raise(nameof(Needle));
+        public void Saw() => Raise(nameof(Saw));
     }
 }

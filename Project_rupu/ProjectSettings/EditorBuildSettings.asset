@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: "Assets/\u7B2C\u56DB\u5E55/Scenes/Act4_1941.unity"
     guid: b9fd89ec1d58447709cbcac3f703cf94
   - enabled: 1
+    path: "Assets/\u7B2C\u4E94\u5E55/Scenes/Act5_1945.unity"
+    guid: c13782240a4a345d09ae31edca9c3552
+  - enabled: 1
     path: Assets/_Rupu/Scenes/Map_Yongchang_ROC.unity
     guid: 90ea812365f7a4b43bda7eb7065c3153
   - enabled: 1

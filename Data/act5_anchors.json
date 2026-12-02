@@ -1,0 +1,4774 @@
+{
+ "_doc": "第五幕布局与锚点（rupu_a5_env.py --anchors 生成，不手改）。全部是团结世界坐标（x = 东、z = 北、y = 上，m）；祠堂原点 = 世界原点。placements：场景件 / 建筑 / 道具（asset、pos、yaw 度、root = 所属根）；objects：SCAN 列出的资产里 ANCHOR_* / FX_* / INT_* 等子物体换算到世界（按该资产第一个 placement）；points：50 个互动点（anchor 名、pos、stand 站位、yaw 站位朝向）；cast：人物开场站位；crowd：群众站位。",
+ "convention": {
+  "blender_to_unity": "(X,Y,Z) -> (-X, Z, -Y)",
+  "yaw": "unity_yaw = -blender_rz",
+  "rotation": "world = pos + R_yaw(local)，R_yaw 绕 +Y"
+ },
+ "placements": {
+  "A5_Town": {
+   "asset": "ENV_A5_Town",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "root": "Systems"
+  },
+  "A5_Hall": {
+   "asset": "BLD_INT_AncestralHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_HallSet4": {
+   "asset": "ENV_A4_HallSet",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_ShrineSet": {
+   "asset": "ENV_A5_ShrineSet",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_TempleFront": {
+   "asset": "ENV_TempleFront",
+   "pos": [
+    -56.0,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Temple"
+  },
+  "A5_Temple": {
+   "asset": "BLD_ROC_Temple",
+   "pos": [
+    -75.45,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Temple"
+  },
+  "A5_RiverBank": {
+   "asset": "ENV_A5_RiverBank",
+   "pos": [
+    -56.0,
+    0.0,
+    14.0
+   ],
+   "yaw": 180.0,
+   "root": "Temple"
+  },
+  "A5_GateE": {
+   "asset": "BLD_Wall_GateBaseL",
+   "pos": [
+    66.0,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_Huanhai": {
+   "asset": "BLD_ROC_HuanhaiLou",
+   "pos": [
+    66.0,
+    7.08,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_WallN_1": {
+   "asset": "BLD_Wall_Seg",
+   "pos": [
+    66.0,
+    0.0,
+    47.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_WallN_2": {
+   "asset": "BLD_Wall_Seg",
+   "pos": [
+    66.0,
+    0.0,
+    55.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_WallS_1": {
+   "asset": "BLD_Wall_Seg",
+   "pos": [
+    66.0,
+    0.0,
+    15.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_WallS_2": {
+   "asset": "BLD_Wall_Seg",
+   "pos": [
+    66.0,
+    0.0,
+    7.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_WallS_3": {
+   "asset": "BLD_Wall_Seg",
+   "pos": [
+    66.0,
+    0.0,
+    -1.0
+   ],
+   "yaw": 90.0,
+   "root": "Huanhai"
+  },
+  "A5_FlagPlatform": {
+   "asset": "ENV_A5_FlagPlatform",
+   "pos": [
+    53.0,
+    0.0,
+    31.0
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_StreetMod_00": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    -40.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_01": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    -31.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_02": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    -22.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_03": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_04": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    -4.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_05": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    4.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_06": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    13.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_07": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    22.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_08": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    31.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_StreetMod_09": {
+   "asset": "ENV_Street_Parade",
+   "pos": [
+    40.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_ShopN_1": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    -41.0,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_2": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    -34.2,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_3": {
+   "asset": "BLD_ROC_SaltShed",
+   "pos": [
+    -10.0,
+    0.0,
+    39.300000000000004
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_4": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    1.6,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_5": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    8.4,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_6": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    27.6,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_7": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    34.4,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopN_8": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    41.2,
+    0.0,
+    40.35
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ShopS_1": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    -41.0,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_2": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    -34.2,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_3": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    -27.4,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_4": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    -20.6,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_5": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    -13.8,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_6": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    13.8,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_7": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    20.6,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_8": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    27.4,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_9": {
+   "asset": "BLD_ROC_Shop_B",
+   "pos": [
+    34.2,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ShopS_10": {
+   "asset": "BLD_ROC_Shop_A",
+   "pos": [
+    41.0,
+    0.0,
+    21.65
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_Tree_1": {
+   "asset": "PROP_Tree_Camphor",
+   "pos": [
+    -24.0,
+    0.0,
+    44.5
+   ],
+   "yaw": 0.0,
+   "root": "Systems"
+  },
+  "A5_Tree_2": {
+   "asset": "PROP_Tree_Small",
+   "pos": [
+    18.0,
+    0.0,
+    44.5
+   ],
+   "yaw": 37.0,
+   "root": "Systems"
+  },
+  "A5_Tree_3": {
+   "asset": "PROP_Tree_Camphor",
+   "pos": [
+    -66.0,
+    0.0,
+    47.0
+   ],
+   "yaw": 74.0,
+   "root": "Systems"
+  },
+  "A5_Tree_4": {
+   "asset": "PROP_Tree_Small",
+   "pos": [
+    -48.0,
+    0.0,
+    16.5
+   ],
+   "yaw": 111.0,
+   "root": "Systems"
+  },
+  "A5_Tree_5": {
+   "asset": "PROP_Tree_Camphor",
+   "pos": [
+    14.0,
+    0.0,
+    -6.0
+   ],
+   "yaw": 148.0,
+   "root": "Systems"
+  },
+  "A5_Tree_6": {
+   "asset": "PROP_Tree_Small",
+   "pos": [
+    -20.0,
+    0.0,
+    -8.0
+   ],
+   "yaw": 185.0,
+   "root": "Systems"
+  },
+  "A5_Tree_7": {
+   "asset": "PROP_Tree_Camphor",
+   "pos": [
+    48.0,
+    0.0,
+    47.0
+   ],
+   "yaw": 222.0,
+   "root": "Systems"
+  },
+  "A5_Tree_8": {
+   "asset": "PROP_Tree_Small",
+   "pos": [
+    -86.0,
+    0.0,
+    18.0
+   ],
+   "yaw": 259.0,
+   "root": "Systems"
+  },
+  "A5_Tree_9": {
+   "asset": "PROP_Tree_Camphor",
+   "pos": [
+    58.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 296.0,
+   "root": "Systems"
+  },
+  "A5_RepairTable": {
+   "asset": "ENV_RepairTable",
+   "pos": [
+    -4.2,
+    0.0,
+    8.6
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_GenCloth": {
+   "asset": "PROP_A5_GenealogyCloth",
+   "pos": [
+    -4.2,
+    0.832,
+    8.7
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_BrushInk": {
+   "asset": "PROP_BrushInk",
+   "pos": [
+    -5.1000000000000005,
+    0.832,
+    8.7
+   ],
+   "yaw": 90.0,
+   "root": "Shrine"
+  },
+  "A5_PaperPatch": {
+   "asset": "PROP_A4_PaperPatch",
+   "pos": [
+    -4.7,
+    0.832,
+    8.86
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_PressBoard": {
+   "asset": "PROP_A4_PressBoard",
+   "pos": [
+    -3.6500000000000004,
+    0.832,
+    8.799999999999999
+   ],
+   "yaw": 90.0,
+   "root": "Shrine"
+  },
+  "A5_ThreadNeedle": {
+   "asset": "PROP_A4_ThreadNeedle",
+   "pos": [
+    -3.6500000000000004,
+    0.832,
+    8.4
+   ],
+   "yaw": 90.0,
+   "root": "Shrine"
+  },
+  "A5_Seal": {
+   "asset": "PROP_Seal",
+   "pos": [
+    -3.25,
+    0.832,
+    8.75
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_OldChest": {
+   "asset": "PROP_A4_CamphorChest",
+   "pos": [
+    -1.0,
+    1.45,
+    -13.5
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_OldBook": {
+   "asset": "PROP_A4_Genealogy_1941",
+   "pos": [
+    -1.0,
+    1.462,
+    -13.5
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_FinalBook": {
+   "asset": "PROP_Genealogy_Final",
+   "pos": [
+    -4.2,
+    0.841,
+    8.7
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_WashBasin": {
+   "asset": "PROP_A4_WashBasin",
+   "pos": [
+    2.7,
+    0.0,
+    15.6
+   ],
+   "yaw": 180.0,
+   "root": "Shrine"
+  },
+  "A5_SewingBasket": {
+   "asset": "PROP_A5_SewingBasket",
+   "pos": [
+    -2.4,
+    0.0,
+    19.6
+   ],
+   "yaw": 180.0,
+   "root": "Shrine"
+  },
+  "A5_Scaffold": {
+   "asset": "PROP_A5_ScaffoldSmall",
+   "pos": [
+    4.4,
+    0.0,
+    7.6
+   ],
+   "yaw": 180.0,
+   "root": "Shrine"
+  },
+  "A5_CarpenterBench": {
+   "asset": "PROP_A5_CarpenterBench",
+   "pos": [
+    4.3,
+    0.0,
+    10.4
+   ],
+   "yaw": 180.0,
+   "root": "Shrine"
+  },
+  "A5_TileStack": {
+   "asset": "PROP_A5_NewTileStack",
+   "pos": [
+    8.7,
+    0.35,
+    4.0
+   ],
+   "yaw": 90.0,
+   "root": "Shrine"
+  },
+  "A5_BrickPile": {
+   "asset": "PROP_A4_BrickPile",
+   "pos": [
+    -8.6,
+    0.35,
+    9.4
+   ],
+   "yaw": 30.0,
+   "root": "Shrine"
+  },
+  "A5_NamelessTablet": {
+   "asset": "PROP_A5_NamelessTablet",
+   "pos": [
+    3.55,
+    1.7000000000000002,
+    -4.25
+   ],
+   "yaw": 180.0,
+   "root": "Shrine"
+  },
+  "A5_IncenseTray_Hall": {
+   "asset": "PROP_A5_IncenseTray",
+   "pos": [
+    0.55,
+    1.75,
+    -1.9
+   ],
+   "yaw": 0.0,
+   "root": "Shrine"
+  },
+  "A5_Radio": {
+   "asset": "PROP_A5_Radio",
+   "pos": [
+    -6.4,
+    0.35,
+    12.6
+   ],
+   "yaw": 120.0,
+   "root": "Shrine"
+  },
+  "A5_TempleBasin": {
+   "asset": "PROP_A4_WashBasin",
+   "pos": [
+    -50.0,
+    0.0,
+    35.0
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_IncenseBurner": {
+   "asset": "PROP_A5_IncenseBurner",
+   "pos": [
+    -57.0,
+    0.0,
+    31.0
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_IncenseTray_Temple": {
+   "asset": "PROP_A5_IncenseTray",
+   "pos": [
+    -55.8,
+    0.0,
+    32.4
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_Offering": {
+   "asset": "PROP_Offering",
+   "pos": [
+    -53.8,
+    0.0,
+    31.0
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_OfferingCover": {
+   "asset": "PROP_A5_OfferingCover",
+   "pos": [
+    -53.8,
+    0.0,
+    31.0
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_Eulogy": {
+   "asset": "PROP_A5_Eulogy",
+   "pos": [
+    -53.8,
+    0.86,
+    30.45
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_SideAltar": {
+   "asset": "PROP_A5_StreetAltar",
+   "pos": [
+    -55.0,
+    0.0,
+    25.8
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_SideTablet": {
+   "asset": "PROP_A5_NamelessTablet",
+   "pos": [
+    -55.0,
+    0.82,
+    25.88
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_SideChair": {
+   "asset": "PROP_A5_MourningChair",
+   "pos": [
+    -53.8,
+    0.0,
+    26.0
+   ],
+   "yaw": -30.0,
+   "root": "Temple"
+  },
+  "A5_PaperBurner": {
+   "asset": "PROP_A5_PaperBurner",
+   "pos": [
+    -60.0,
+    0.0,
+    17.6
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_DrumGong": {
+   "asset": "PROP_DrumGong",
+   "pos": [
+    -52.0,
+    0.0,
+    27.8
+   ],
+   "yaw": -90.0,
+   "root": "Temple"
+  },
+  "A5_RiverLantern_01": {
+   "asset": "PROP_A5_RiverLantern",
+   "pos": [
+    -57.75,
+    0.0,
+    16.0
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_RiverLantern_02": {
+   "asset": "PROP_A5_RiverLantern",
+   "pos": [
+    -57.05,
+    0.0,
+    16.0
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_RiverLantern_03": {
+   "asset": "PROP_A5_RiverLantern",
+   "pos": [
+    -56.35,
+    0.0,
+    16.0
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_RiverLantern_04": {
+   "asset": "PROP_A5_RiverLantern",
+   "pos": [
+    -55.65,
+    0.0,
+    16.0
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_RiverLantern_05": {
+   "asset": "PROP_A5_RiverLantern",
+   "pos": [
+    -54.95,
+    0.0,
+    16.0
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_RiverLantern_06": {
+   "asset": "PROP_A5_RiverLantern",
+   "pos": [
+    -54.25,
+    0.0,
+    16.0
+   ],
+   "yaw": 0.0,
+   "root": "Temple"
+  },
+  "A5_OldFlag": {
+   "asset": "PROP_A5_OldFlag",
+   "pos": [
+    57.4,
+    0.0,
+    34.6
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_FlagMendKit": {
+   "asset": "PROP_A5_FlagMendKit",
+   "pos": [
+    51.8,
+    1.27,
+    28.4
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_FlagPatch": {
+   "asset": "PROP_A5_FlagPatch",
+   "pos": [
+    51.9,
+    1.27,
+    27.7
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_FlagPole": {
+   "asset": "PROP_A5_FlagPoleSet",
+   "pos": [
+    54.5,
+    0.45,
+    31.0
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_SignalSet": {
+   "asset": "PROP_A5_SignalSet",
+   "pos": [
+    53.2,
+    0.45,
+    33.8
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_Placard": {
+   "asset": "PROP_A5_ProcessionPlacard",
+   "pos": [
+    48.4,
+    0.0,
+    30.0
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_Firecracker": {
+   "asset": "PROP_A5_Firecracker",
+   "pos": [
+    49.0,
+    0.0,
+    35.6
+   ],
+   "yaw": -90.0,
+   "root": "Huanhai"
+  },
+  "A5_Dragon": {
+   "asset": "PROP_DragonLantern",
+   "pos": [
+    40.0,
+    0.0,
+    31.6
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_DragonSpare": {
+   "asset": "PROP_A5_DragonSpare",
+   "pos": [
+    31.5,
+    0.0,
+    26.0
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_StreetAltar": {
+   "asset": "PROP_A5_StreetAltar",
+   "pos": [
+    -12.0,
+    0.0,
+    34.6
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_StreetChair": {
+   "asset": "PROP_A5_MourningChair",
+   "pos": [
+    -13.0,
+    0.0,
+    34.5
+   ],
+   "yaw": 160.0,
+   "root": "Street"
+  },
+  "A5_StreetEulogy": {
+   "asset": "PROP_A5_Eulogy",
+   "pos": [
+    -12.0,
+    0.82,
+    34.7
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_SaltBasket": {
+   "asset": "PROP_A5_SaltBasket",
+   "pos": [
+    -10.0,
+    0.0,
+    34.2
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_WaterQueue": {
+   "asset": "PROP_A5_WaterQueue",
+   "pos": [
+    3.8,
+    0.0,
+    26.2
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_WaterQueue2": {
+   "asset": "PROP_A5_WaterQueue",
+   "pos": [
+    -20.0,
+    0.0,
+    28.2
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_SeekWall": {
+   "asset": "PROP_A5_SeekWall",
+   "pos": [
+    -23.0,
+    0.0,
+    35.2
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_OldSlogan": {
+   "asset": "PROP_A5_OldSlogan",
+   "pos": [
+    18.0,
+    0.0,
+    35.2
+   ],
+   "yaw": 180.0,
+   "root": "Street"
+  },
+  "A5_ChildLantern": {
+   "asset": "PROP_A5_ChildLantern",
+   "pos": [
+    -3.8,
+    0.0,
+    26.4
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_ReturnBundle": {
+   "asset": "PROP_A5_ReturnBundle",
+   "pos": [
+    6.6,
+    0.0,
+    24.6
+   ],
+   "yaw": 70.0,
+   "root": "Street"
+  },
+  "A5_TrampledFlag": {
+   "asset": "PROP_ParadeFlag_B",
+   "pos": [
+    -30.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_1": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    44.0,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_2": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    33.6,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_3": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    23.2,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_4": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    12.799999999999997,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_5": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    2.3999999999999986,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_6": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    -8.0,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_7": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    -18.400000000000006,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_8": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    -28.799999999999997,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_RoadMark_9": {
+   "asset": "PROP_A5_RoadMark",
+   "pos": [
+    -39.2,
+    0.0,
+    27.75
+   ],
+   "yaw": 0.0,
+   "root": "Street"
+  },
+  "A5_LanternString_1": {
+   "asset": "PROP_A5_LanternString",
+   "pos": [
+    -31.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_LanternString_2": {
+   "asset": "PROP_A5_LanternString",
+   "pos": [
+    -13.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_LanternString_3": {
+   "asset": "PROP_A5_LanternString",
+   "pos": [
+    4.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_LanternString_4": {
+   "asset": "PROP_A5_LanternString",
+   "pos": [
+    22.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  },
+  "A5_LanternString_5": {
+   "asset": "PROP_A5_LanternString",
+   "pos": [
+    40.5,
+    0.0,
+    31.0
+   ],
+   "yaw": 90.0,
+   "root": "Street"
+  }
+ },
+ "objects": {
+  "ENV_A5_Town": {
+   "ANCHOR_cam_top": {
+    "world": [
+     0.0,
+     60.0,
+     16.0
+    ],
+    "local": [
+     -0.0,
+     60.0,
+     16.0
+    ],
+    "yaw": 0.0,
+    "placement": "A5_Town"
+   }
+  },
+  "ENV_A5_RiverBank": {
+   "ANCHOR_Boat_Moored": {
+    "world": [
+     -54.1,
+     -0.75,
+     9.8
+    ],
+    "local": [
+     -1.9,
+     -0.75,
+     4.2
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Boat_Pull": {
+    "world": [
+     -54.9,
+     -0.45,
+     10.65
+    ],
+    "local": [
+     -1.1,
+     -0.45,
+     3.35
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Launch_01": {
+    "world": [
+     -57.0,
+     -0.75,
+     9.5
+    ],
+    "local": [
+     1.0,
+     -0.75,
+     4.5
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Launch_02": {
+    "world": [
+     -56.6,
+     -0.75,
+     9.15
+    ],
+    "local": [
+     0.6,
+     -0.75,
+     4.85
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Launch_03": {
+    "world": [
+     -56.2,
+     -0.75,
+     9.5
+    ],
+    "local": [
+     0.2,
+     -0.75,
+     4.5
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Launch_04": {
+    "world": [
+     -55.8,
+     -0.75,
+     9.15
+    ],
+    "local": [
+     -0.2,
+     -0.75,
+     4.85
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Launch_05": {
+    "world": [
+     -55.4,
+     -0.75,
+     9.5
+    ],
+    "local": [
+     -0.6,
+     -0.75,
+     4.5
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Launch_06": {
+    "world": [
+     -55.0,
+     -0.75,
+     9.15
+    ],
+    "local": [
+     -1.0,
+     -0.75,
+     4.85
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "ANCHOR_Use": {
+    "world": [
+     -56.0,
+     -0.45,
+     11.0
+    ],
+    "local": [
+     -0.0,
+     -0.45,
+     3.0
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "Boat": {
+    "world": [
+     -52.6,
+     -0.75,
+     10.3
+    ],
+    "local": [
+     -3.4,
+     -0.75,
+     3.7
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   },
+   "FX_Water": {
+    "world": [
+     -56.0,
+     -0.74,
+     9.5
+    ],
+    "local": [
+     -0.0,
+     -0.74,
+     4.5
+    ],
+    "yaw": 180.0,
+    "placement": "A5_RiverBank"
+   }
+  },
+  "ENV_A5_FlagPlatform": {
+   "ANCHOR_Array_01": {
+    "world": [
+     48.6,
+     0.75,
+     34.4
+    ],
+    "local": [
+     3.4,
+     0.75,
+     4.4
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_02": {
+    "world": [
+     48.6,
+     0.75,
+     27.6
+    ],
+    "local": [
+     -3.4,
+     0.75,
+     4.4
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_03": {
+    "world": [
+     51.5,
+     0.75,
+     34.4
+    ],
+    "local": [
+     3.4,
+     0.75,
+     1.5
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_04": {
+    "world": [
+     51.5,
+     0.75,
+     27.6
+    ],
+    "local": [
+     -3.4,
+     0.75,
+     1.5
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_05": {
+    "world": [
+     54.5,
+     0.75,
+     34.4
+    ],
+    "local": [
+     3.4,
+     0.75,
+     -1.5
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_06": {
+    "world": [
+     54.5,
+     0.75,
+     27.6
+    ],
+    "local": [
+     -3.4,
+     0.75,
+     -1.5
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_07": {
+    "world": [
+     57.4,
+     0.75,
+     34.4
+    ],
+    "local": [
+     3.4,
+     0.75,
+     -4.4
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Array_08": {
+    "world": [
+     57.4,
+     0.75,
+     27.6
+    ],
+    "local": [
+     -3.4,
+     0.75,
+     -4.4
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_01": {
+    "world": [
+     43.0,
+     0.0,
+     35.5
+    ],
+    "local": [
+     4.5,
+     0.0,
+     10.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_02": {
+    "world": [
+     42.2,
+     0.0,
+     34.2
+    ],
+    "local": [
+     3.2,
+     0.0,
+     10.8
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_03": {
+    "world": [
+     43.0,
+     0.0,
+     32.9
+    ],
+    "local": [
+     1.9,
+     0.0,
+     10.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_04": {
+    "world": [
+     42.2,
+     0.0,
+     31.6
+    ],
+    "local": [
+     0.6,
+     0.0,
+     10.8
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_05": {
+    "world": [
+     43.0,
+     0.0,
+     30.3
+    ],
+    "local": [
+     -0.7,
+     0.0,
+     10.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_06": {
+    "world": [
+     42.2,
+     0.0,
+     29.0
+    ],
+    "local": [
+     -2.0,
+     0.0,
+     10.8
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_07": {
+    "world": [
+     43.0,
+     0.0,
+     27.7
+    ],
+    "local": [
+     -3.3,
+     0.0,
+     10.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Crowd_08": {
+    "world": [
+     42.2,
+     0.0,
+     26.4
+    ],
+    "local": [
+     -4.6,
+     0.0,
+     10.8
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Muster": {
+    "world": [
+     45.0,
+     0.0,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     8.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Socket": {
+    "world": [
+     54.5,
+     0.45,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.45,
+     -1.5
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   },
+   "ANCHOR_Table": {
+    "world": [
+     51.8,
+     1.275,
+     28.1
+    ],
+    "local": [
+     -2.9,
+     1.275,
+     1.2
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPlatform"
+   }
+  },
+  "ENV_A5_ShrineSet": {
+   "ANCHOR_A5_Bingzhi": {
+    "world": [
+     -1.6,
+     0.9,
+     -1.2
+    ],
+    "local": [
+     -1.6,
+     0.9,
+     -1.2
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_ChenShifu": {
+    "world": [
+     5.4,
+     0.0,
+     10.0
+    ],
+    "local": [
+     5.4,
+     0.0,
+     10.0
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Codex": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "F1"
+   },
+   "ANCHOR_A5_Codex_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Inspect": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A4"
+   },
+   "ANCHOR_A5_Desk_Inspect_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Name1": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A8"
+   },
+   "ANCHOR_A5_Desk_Name1_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Name2": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A9"
+   },
+   "ANCHOR_A5_Desk_Name2_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Name3": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A10"
+   },
+   "ANCHOR_A5_Desk_Name3_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Patch": {
+    "world": [
+     -4.7,
+     0.846,
+     8.86
+    ],
+    "local": [
+     -4.7,
+     0.846,
+     8.86
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A5"
+   },
+   "ANCHOR_A5_Desk_Patch_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Seal": {
+    "world": [
+     -3.25,
+     0.846,
+     8.75
+    ],
+    "local": [
+     -3.25,
+     0.846,
+     8.75
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A11"
+   },
+   "ANCHOR_A5_Desk_Seal_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Stitch": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A6"
+   },
+   "ANCHOR_A5_Desk_Stitch_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Desk_Title": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A7"
+   },
+   "ANCHOR_A5_Desk_Title_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_EndingCam": {
+    "world": [
+     0.0,
+     0.9,
+     -1.6
+    ],
+    "local": [
+     -0.0,
+     0.9,
+     -1.6
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "F2"
+   },
+   "ANCHOR_A5_G3_Beam": {
+    "world": [
+     4.4,
+     1.0,
+     9.0
+    ],
+    "local": [
+     4.4,
+     1.0,
+     9.0
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "G3"
+   },
+   "ANCHOR_A5_G3_Beam_Stand": {
+    "world": [
+     5.4,
+     0.0,
+     9.65
+    ],
+    "local": [
+     5.4,
+     0.0,
+     9.65
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_G9_Tablet": {
+    "world": [
+     3.55,
+     1.9,
+     -4.25
+    ],
+    "local": [
+     3.55,
+     1.9,
+     -4.25
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "G9"
+   },
+   "ANCHOR_A5_G9_Tablet_Stand": {
+    "world": [
+     3.55,
+     0.9,
+     -3.6
+    ],
+    "local": [
+     3.55,
+     0.9,
+     -3.6
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_GenealogyCase": {
+    "world": [
+     -1.0,
+     1.5,
+     -13.5
+    ],
+    "local": [
+     -1.0,
+     1.5,
+     -13.5
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A2"
+   },
+   "ANCHOR_A5_GenealogyCase_Stand": {
+    "world": [
+     -1.0,
+     0.6,
+     -12.55
+    ],
+    "local": [
+     -1.0,
+     0.6,
+     -12.55
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_LinApo": {
+    "world": [
+     -2.4,
+     0.0,
+     20.0
+    ],
+    "local": [
+     -2.4,
+     0.0,
+     20.0
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_NamelessSlot": {
+    "world": [
+     3.55,
+     1.7,
+     -4.25
+    ],
+    "local": [
+     3.55,
+     1.7,
+     -4.25
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_RepairDesk": {
+    "world": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "local": [
+     -4.2,
+     0.846,
+     8.7
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A3"
+   },
+   "ANCHOR_A5_RepairDesk_Stand": {
+    "world": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "local": [
+     -4.2,
+     0.0,
+     9.25
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_ReturnAltar": {
+    "world": [
+     0.0,
+     1.9,
+     -3.4
+    ],
+    "local": [
+     -0.0,
+     1.9,
+     -3.4
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "E4"
+   },
+   "ANCHOR_A5_ReturnAltar_Stand": {
+    "world": [
+     0.0,
+     0.9,
+     -0.6
+    ],
+    "local": [
+     -0.0,
+     0.9,
+     -0.6
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_ShrineGate": {
+    "world": [
+     0.0,
+     1.2,
+     17.9
+    ],
+    "local": [
+     -0.0,
+     1.2,
+     17.9
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A1"
+   },
+   "ANCHOR_A5_ShrineGate_Stand": {
+    "world": [
+     0.0,
+     0.0,
+     19.0
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     19.0
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Tablet": {
+    "world": [
+     0.0,
+     1.9,
+     -3.4
+    ],
+    "local": [
+     -0.0,
+     1.9,
+     -3.4
+    ],
+    "yaw": 0.0,
+    "placement": "A5_ShrineSet",
+    "ids": "A12"
+   },
+   "ANCHOR_A5_Tablet_Stand": {
+    "world": [
+     0.0,
+     0.9,
+     -0.6
+    ],
+    "local": [
+     -0.0,
+     0.9,
+     -0.6
+    ],
+    "yaw": -180.0,
+    "placement": "A5_ShrineSet"
+   },
+   "ANCHOR_A5_Xianghuo": {
+    "world": [
+     4.4,
+     0.9,
+     -3.4
+    ],
+    "local": [
+     4.4,
+     0.9,
+     -3.4
+    ],
+    "yaw": -160.0,
+    "placement": "A5_ShrineSet"
+   }
+  },
+  "ENV_TempleFront": {
+   "ANCHOR_Bench_1": {
+    "world": [
+     -52.5,
+     0.47,
+     24.8
+    ],
+    "local": [
+     6.2,
+     0.47,
+     3.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Bench_2": {
+    "world": [
+     -55.5,
+     0.47,
+     24.8
+    ],
+    "local": [
+     6.2,
+     0.47,
+     0.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Bench_3": {
+    "world": [
+     -59.0,
+     0.47,
+     24.8
+    ],
+    "local": [
+     6.2,
+     0.47,
+     -3.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Bench_4": {
+    "world": [
+     -52.5,
+     0.47,
+     37.2
+    ],
+    "local": [
+     -6.2,
+     0.47,
+     3.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Bench_5": {
+    "world": [
+     -55.5,
+     0.47,
+     37.2
+    ],
+    "local": [
+     -6.2,
+     0.47,
+     0.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Bench_6": {
+    "world": [
+     -59.0,
+     0.47,
+     37.2
+    ],
+    "local": [
+     -6.2,
+     0.47,
+     -3.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Elder_Watch": {
+    "world": [
+     -54.0,
+     0.0,
+     35.6
+    ],
+    "local": [
+     -4.6,
+     0.0,
+     2.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_01": {
+    "world": [
+     -52.0,
+     0.0,
+     22.5
+    ],
+    "local": [
+     8.5,
+     0.0,
+     4.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_02": {
+    "world": [
+     -55.0,
+     0.0,
+     22.5
+    ],
+    "local": [
+     8.5,
+     0.0,
+     1.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_03": {
+    "world": [
+     -58.0,
+     0.0,
+     22.5
+    ],
+    "local": [
+     8.5,
+     0.0,
+     -2.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_04": {
+    "world": [
+     -61.0,
+     0.0,
+     22.5
+    ],
+    "local": [
+     8.5,
+     0.0,
+     -5.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_05": {
+    "world": [
+     -52.0,
+     0.0,
+     39.5
+    ],
+    "local": [
+     -8.5,
+     0.0,
+     4.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_06": {
+    "world": [
+     -55.0,
+     0.0,
+     39.5
+    ],
+    "local": [
+     -8.5,
+     0.0,
+     1.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_07": {
+    "world": [
+     -58.0,
+     0.0,
+     39.5
+    ],
+    "local": [
+     -8.5,
+     0.0,
+     -2.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Flag_08": {
+    "world": [
+     -61.0,
+     0.0,
+     39.5
+    ],
+    "local": [
+     -8.5,
+     0.0,
+     -5.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_Offering": {
+    "world": [
+     -53.8,
+     0.0,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     2.2
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_ParadeExit": {
+    "world": [
+     -47.5,
+     0.0,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     8.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_ParadeStart": {
+    "world": [
+     -62.0,
+     0.0,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -6.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_WangYan_Watch": {
+    "world": [
+     -54.0,
+     0.0,
+     26.4
+    ],
+    "local": [
+     4.6,
+     0.0,
+     2.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "ANCHOR_cam_top": {
+    "world": [
+     -56.0,
+     30.0,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     30.0,
+     -0.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "FX_Firecracker_L": {
+    "world": [
+     -49.0,
+     0.3,
+     27.8
+    ],
+    "local": [
+     3.2,
+     0.3,
+     7.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "FX_Firecracker_R": {
+    "world": [
+     -49.0,
+     0.3,
+     34.2
+    ],
+    "local": [
+     -3.2,
+     0.3,
+     7.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   },
+   "FX_Incense": {
+    "world": [
+     -57.5,
+     1.2,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     1.2,
+     -1.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_TempleFront"
+   }
+  },
+  "ENV_A4_HallSet": {
+   "ANCHOR_A4_Altar": {
+    "world": [
+     -1.05,
+     2.04,
+     -3.375
+    ],
+    "local": [
+     -1.05,
+     2.04,
+     -3.375
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Altar_Stand": {
+    "world": [
+     -1.05,
+     0.9,
+     -2.55
+    ],
+    "local": [
+     -1.05,
+     0.9,
+     -2.55
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Answer": {
+    "world": [
+     0.0,
+     0.0,
+     16.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     16.6
+    ],
+    "yaw": 180.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Basket": {
+    "world": [
+     6.75,
+     0.0,
+     3.6
+    ],
+    "local": [
+     6.75,
+     0.0,
+     3.6
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Basket_Stand": {
+    "world": [
+     6.0,
+     0.0,
+     3.6
+    ],
+    "local": [
+     6.0,
+     0.0,
+     3.6
+    ],
+    "yaw": -90.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Case": {
+    "world": [
+     -1.0,
+     1.45,
+     -13.5
+    ],
+    "local": [
+     -1.0,
+     1.45,
+     -13.5
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Case_Stand": {
+    "world": [
+     -1.0,
+     0.6,
+     -12.6
+    ],
+    "local": [
+     -1.0,
+     0.6,
+     -12.6
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Desk": {
+    "world": [
+     9.02,
+     1.156,
+     -5.0
+    ],
+    "local": [
+     9.02,
+     1.156,
+     -5.0
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Desk_Stand": {
+    "world": [
+     8.27,
+     0.35,
+     -5.0
+    ],
+    "local": [
+     8.27,
+     0.35,
+     -5.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_DoorBar_Set": {
+    "world": [
+     0.0,
+     1.44,
+     17.45
+    ],
+    "local": [
+     -0.0,
+     1.44,
+     17.45
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_DoorBar_Stored": {
+    "world": [
+     -2.05,
+     1.52,
+     17.5
+    ],
+    "local": [
+     -2.05,
+     1.52,
+     17.5
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_HideBreath": {
+    "world": [
+     -8.95,
+     0.35,
+     -8.85
+    ],
+    "local": [
+     -8.95,
+     0.35,
+     -8.85
+    ],
+    "yaw": -90.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_HideChoice": {
+    "world": [
+     0.0,
+     0.6,
+     -11.6
+    ],
+    "local": [
+     -0.0,
+     0.6,
+     -11.6
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Incense": {
+    "world": [
+     0.0,
+     1.9,
+     -1.9
+    ],
+    "local": [
+     -0.0,
+     1.9,
+     -1.9
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Incense_Box": {
+    "world": [
+     -0.55,
+     1.75,
+     -1.9
+    ],
+    "local": [
+     -0.55,
+     1.75,
+     -1.9
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Incense_Stand": {
+    "world": [
+     0.0,
+     0.9,
+     -1.05
+    ],
+    "local": [
+     -0.0,
+     0.9,
+     -1.05
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Lamp": {
+    "world": [
+     9.22,
+     1.156,
+     -5.62
+    ],
+    "local": [
+     9.22,
+     1.156,
+     -5.62
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_LightsOut": {
+    "world": [
+     0.0,
+     0.9,
+     -2.55
+    ],
+    "local": [
+     -0.0,
+     0.9,
+     -2.55
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Magnifier": {
+    "world": [
+     8.87,
+     1.156,
+     -5.15
+    ],
+    "local": [
+     8.87,
+     1.156,
+     -5.15
+    ],
+    "yaw": 120.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Officer_Yard": {
+    "world": [
+     0.0,
+     0.0,
+     9.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     9.6
+    ],
+    "yaw": 180.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Press": {
+    "world": [
+     9.02,
+     1.156,
+     -5.42
+    ],
+    "local": [
+     9.02,
+     1.156,
+     -5.42
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_RuinDesk": {
+    "world": [
+     0.0,
+     1.46,
+     -13.5
+    ],
+    "local": [
+     -0.0,
+     1.46,
+     -13.5
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Seal": {
+    "world": [
+     8.9,
+     1.156,
+     -4.38
+    ],
+    "local": [
+     8.9,
+     1.156,
+     -4.38
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_SearchDoor": {
+    "world": [
+     0.0,
+     0.0,
+     18.8
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     18.8
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Searcher_Hall": {
+    "world": [
+     0.0,
+     0.9,
+     0.6
+    ],
+    "local": [
+     -0.0,
+     0.9,
+     0.6
+    ],
+    "yaw": 180.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Searcher_Yard": {
+    "world": [
+     3.0,
+     0.0,
+     5.0
+    ],
+    "local": [
+     3.0,
+     0.0,
+     5.0
+    ],
+    "yaw": 180.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_Stitch": {
+    "world": [
+     9.02,
+     1.156,
+     -4.62
+    ],
+    "local": [
+     9.02,
+     1.156,
+     -4.62
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_WashBasin": {
+    "world": [
+     3.6,
+     0.73,
+     8.2
+    ],
+    "local": [
+     3.6,
+     0.73,
+     8.2
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "ANCHOR_A4_WashBasin_Stand": {
+    "world": [
+     3.6,
+     0.0,
+     8.85
+    ],
+    "local": [
+     3.6,
+     0.0,
+     8.85
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4"
+   },
+   "INT_Basket": {
+    "world": [
+     6.75,
+     0.0,
+     3.6
+    ],
+    "local": [
+     6.75,
+     0.0,
+     3.6
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4",
+    "ids": "G4"
+   },
+   "INT_DoorBar": {
+    "world": [
+     -2.05,
+     1.52,
+     17.5
+    ],
+    "local": [
+     -2.05,
+     1.52,
+     17.5
+    ],
+    "yaw": 0.0,
+    "placement": "A5_HallSet4",
+    "ids": "G2"
+   },
+   "INT_Door_L": {
+    "world": [
+     1.4,
+     0.0,
+     17.55
+    ],
+    "local": [
+     1.4,
+     0.0,
+     17.55
+    ],
+    "yaw": -90.0,
+    "placement": "A5_HallSet4",
+    "ids": "G2"
+   },
+   "INT_Door_R": {
+    "world": [
+     -1.4,
+     0.0,
+     17.55
+    ],
+    "local": [
+     -1.4,
+     0.0,
+     17.55
+    ],
+    "yaw": 90.0,
+    "placement": "A5_HallSet4",
+    "ids": "G2"
+   }
+  },
+  "PROP_A5_ScaffoldSmall": {
+   "ANCHOR_Beam_Up": {
+    "world": [
+     4.4,
+     3.4,
+     7.6
+    ],
+    "local": [
+     -0.0,
+     3.4,
+     -0.0
+    ],
+    "yaw": 180.0,
+    "placement": "A5_Scaffold"
+   },
+   "ANCHOR_Lift_L": {
+    "world": [
+     5.4,
+     0.0,
+     5.55
+    ],
+    "local": [
+     -1.0,
+     0.0,
+     2.05
+    ],
+    "yaw": 180.0,
+    "placement": "A5_Scaffold"
+   },
+   "ANCHOR_Lift_R": {
+    "world": [
+     3.4,
+     0.0,
+     5.55
+    ],
+    "local": [
+     1.0,
+     0.0,
+     2.05
+    ],
+    "yaw": 180.0,
+    "placement": "A5_Scaffold"
+   },
+   "Beam": {
+    "world": [
+     4.4,
+     0.82,
+     6.2
+    ],
+    "local": [
+     -0.0,
+     0.82,
+     1.4
+    ],
+    "yaw": 180.0,
+    "placement": "A5_Scaffold"
+   }
+  },
+  "PROP_A5_FlagPoleSet": {
+   "ANCHOR_Flag": {
+    "world": [
+     54.5,
+     6.65,
+     30.94
+    ],
+    "local": [
+     -0.06,
+     6.2,
+     -0.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPole"
+   },
+   "ANCHOR_Lift": {
+    "world": [
+     52.1,
+     0.45,
+     30.4
+    ],
+    "local": [
+     -0.6,
+     0.0,
+     2.4
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPole"
+   },
+   "ANCHOR_Socket": {
+    "world": [
+     54.5,
+     0.57,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.12,
+     -0.0
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPole"
+   },
+   "ANCHOR_Use": {
+    "world": [
+     53.75,
+     0.45,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     0.75
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPole"
+   },
+   "Pole": {
+    "world": [
+     53.95,
+     1.07,
+     31.0
+    ],
+    "local": [
+     -0.0,
+     0.62,
+     0.55
+    ],
+    "yaw": -90.0,
+    "placement": "A5_FlagPole"
+   }
+  },
+  "PROP_A5_StreetAltar": {
+   "ANCHOR_Bowl": {
+    "world": [
+     -55.22,
+     0.82,
+     25.92
+    ],
+    "local": [
+     -0.22,
+     0.82,
+     0.12
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   },
+   "ANCHOR_Eulogy": {
+    "world": [
+     -55.0,
+     0.82,
+     25.92
+    ],
+    "local": [
+     -0.0,
+     0.82,
+     0.12
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   },
+   "ANCHOR_Kneel": {
+    "world": [
+     -55.0,
+     0.0,
+     26.55
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     0.75
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   },
+   "ANCHOR_Use": {
+    "world": [
+     -55.0,
+     0.0,
+     26.4
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     0.6
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   },
+   "FX_Candle_L": {
+    "world": [
+     -55.3,
+     1.09,
+     25.72
+    ],
+    "local": [
+     -0.3,
+     1.09,
+     -0.08
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   },
+   "FX_Candle_R": {
+    "world": [
+     -54.7,
+     1.09,
+     25.72
+    ],
+    "local": [
+     0.3,
+     1.09,
+     -0.08
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   },
+   "FX_Incense": {
+    "world": [
+     -55.0,
+     0.96,
+     25.74
+    ],
+    "local": [
+     -0.0,
+     0.96,
+     -0.06
+    ],
+    "yaw": 0.0,
+    "placement": "A5_SideAltar"
+   }
+  },
+  "PROP_DragonLantern": {
+   "ANCHOR_Carrier_00": {
+    "world": [
+     40.0,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -0.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_01": {
+    "world": [
+     38.75,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -1.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_02": {
+    "world": [
+     37.5,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -2.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_03": {
+    "world": [
+     36.25,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -3.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_04": {
+    "world": [
+     35.0,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -5.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_05": {
+    "world": [
+     33.75,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -6.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_06": {
+    "world": [
+     32.5,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -7.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_07": {
+    "world": [
+     31.25,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -8.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_08": {
+    "world": [
+     30.0,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -10.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "ANCHOR_Carrier_09": {
+    "world": [
+     28.75,
+     0.0,
+     31.95
+    ],
+    "local": [
+     -0.35,
+     0.0,
+     -11.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Head_Light": {
+    "world": [
+     40.2,
+     2.15,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.15,
+     0.2
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Pearl_Light": {
+    "world": [
+     42.0,
+     2.2,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.2,
+     2.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_01_Light": {
+    "world": [
+     38.75,
+     2.15,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.15,
+     -1.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_02_Light": {
+    "world": [
+     37.5,
+     2.3223,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.3223,
+     -2.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_03_Light": {
+    "world": [
+     36.25,
+     2.3642,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.3642,
+     -3.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_04_Light": {
+    "world": [
+     35.0,
+     2.244,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.244,
+     -5.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_05_Light": {
+    "world": [
+     33.75,
+     2.0526,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.0526,
+     -6.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_06_Light": {
+    "world": [
+     32.5,
+     1.9349,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     1.9349,
+     -7.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_07_Light": {
+    "world": [
+     31.25,
+     1.98,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     1.98,
+     -8.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "FX_Seg_08_Light": {
+    "world": [
+     30.0,
+     2.1537,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     2.1537,
+     -10.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Head": {
+    "world": [
+     40.0,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Pearl": {
+    "world": [
+     42.0,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     2.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_01": {
+    "world": [
+     38.75,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -1.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_01_Face": {
+    "world": [
+     38.75,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -1.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_02": {
+    "world": [
+     37.5,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -2.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_02_Face": {
+    "world": [
+     37.5,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -2.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_03": {
+    "world": [
+     36.25,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -3.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_03_Face": {
+    "world": [
+     36.25,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -3.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_04": {
+    "world": [
+     35.0,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -5.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_04_Face": {
+    "world": [
+     35.0,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -5.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_05": {
+    "world": [
+     33.75,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -6.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_05_Face": {
+    "world": [
+     33.75,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -6.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_06": {
+    "world": [
+     32.5,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -7.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_06_Face": {
+    "world": [
+     32.5,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -7.5
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_07": {
+    "world": [
+     31.25,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -8.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_07_Face": {
+    "world": [
+     31.25,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -8.75
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_08": {
+    "world": [
+     30.0,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -10.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Seg_08_Face": {
+    "world": [
+     30.0,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -10.0
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   },
+   "Tail": {
+    "world": [
+     28.75,
+     0.0,
+     31.6
+    ],
+    "local": [
+     -0.0,
+     0.0,
+     -11.25
+    ],
+    "yaw": 90.0,
+    "placement": "A5_Dragon"
+   }
+  }
+ },
+ "points": {
+  "A1": {
+   "anchor": "ANCHOR_A5_ShrineGate",
+   "pos": [
+    0.0,
+    1.2,
+    17.9
+   ],
+   "stand": [
+    0.0,
+    0.0,
+    19.0
+   ],
+   "yaw": 180
+  },
+  "A2": {
+   "anchor": "ANCHOR_A5_GenealogyCase",
+   "pos": [
+    -1.0,
+    1.5,
+    -13.5
+   ],
+   "stand": [
+    -1.0,
+    0.6,
+    -12.55
+   ],
+   "yaw": 180
+  },
+  "A3": {
+   "anchor": "ANCHOR_A5_RepairDesk",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A4": {
+   "anchor": "ANCHOR_A5_Desk_Inspect",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A5": {
+   "anchor": "ANCHOR_A5_Desk_Patch",
+   "pos": [
+    -4.7,
+    0.846,
+    8.86
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A6": {
+   "anchor": "ANCHOR_A5_Desk_Stitch",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A7": {
+   "anchor": "ANCHOR_A5_Desk_Title",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A8": {
+   "anchor": "ANCHOR_A5_Desk_Name1",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A9": {
+   "anchor": "ANCHOR_A5_Desk_Name2",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A10": {
+   "anchor": "ANCHOR_A5_Desk_Name3",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A11": {
+   "anchor": "ANCHOR_A5_Desk_Seal",
+   "pos": [
+    -3.25,
+    0.846,
+    8.75
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "A12": {
+   "anchor": "ANCHOR_A5_Tablet",
+   "pos": [
+    0.0,
+    1.9,
+    -3.4
+   ],
+   "stand": [
+    0.0,
+    0.9,
+    -0.6
+   ],
+   "yaw": 180
+  },
+  "B1": {
+   "anchor": "ANCHOR_A5_TempleGate",
+   "pos": [
+    -50.0,
+    0.8,
+    35.0
+   ],
+   "stand": [
+    -49.25,
+    0.0,
+    35.0
+   ],
+   "yaw": -90
+  },
+  "B2": {
+   "anchor": "ANCHOR_A5_Incense",
+   "pos": [
+    -57.0,
+    1.0,
+    31.0
+   ],
+   "stand": [
+    -56.1,
+    0.0,
+    31.0
+   ],
+   "yaw": -90
+  },
+  "B3": {
+   "anchor": "ANCHOR_A5_Offering",
+   "pos": [
+    -53.8,
+    0.95,
+    31.0
+   ],
+   "stand": [
+    -53.05,
+    0.0,
+    31.0
+   ],
+   "yaw": -90
+  },
+  "B4": {
+   "anchor": "ANCHOR_A5_Eulogy",
+   "pos": [
+    -53.8,
+    0.95,
+    30.45
+   ],
+   "stand": [
+    -53.05,
+    0.0,
+    30.55
+   ],
+   "yaw": -90
+  },
+  "B5": {
+   "anchor": "ANCHOR_A5_SideAltar",
+   "pos": [
+    -55.0,
+    0.95,
+    25.8
+   ],
+   "stand": [
+    -55.0,
+    0.0,
+    26.45
+   ],
+   "yaw": 180
+  },
+  "B6": {
+   "anchor": "ANCHOR_A5_RiverBank",
+   "pos": [
+    -56.0,
+    -0.3,
+    10.5
+   ],
+   "stand": [
+    -56.0,
+    -0.45,
+    11.0
+   ],
+   "yaw": 180
+  },
+  "B7": {
+   "anchor": "ANCHOR_A5_Drum",
+   "pos": [
+    -52.0,
+    1.0,
+    27.8
+   ],
+   "stand": [
+    -52.0,
+    0.0,
+    28.55
+   ],
+   "yaw": 180
+  },
+  "C1": {
+   "anchor": "ANCHOR_A5_HuanhaiFlag",
+   "pos": [
+    57.4,
+    0.3,
+    34.6
+   ],
+   "stand": [
+    56.75,
+    0.0,
+    34.6
+   ],
+   "yaw": 90
+  },
+  "C2": {
+   "anchor": "ANCHOR_A5_FlagTable",
+   "pos": [
+    51.8,
+    1.3,
+    28.1
+   ],
+   "stand": [
+    51.05,
+    0.45,
+    28.1
+   ],
+   "yaw": 90
+  },
+  "C3": {
+   "anchor": "ANCHOR_A5_FlagBase",
+   "pos": [
+    54.5,
+    1.2,
+    31.0
+   ],
+   "stand": [
+    53.75,
+    0.45,
+    31.0
+   ],
+   "yaw": 90
+  },
+  "C4": {
+   "anchor": "ANCHOR_A5_FlagRaise",
+   "pos": [
+    54.5,
+    1.6,
+    31.0
+   ],
+   "stand": [
+    53.75,
+    0.45,
+    31.35
+   ],
+   "yaw": 90
+  },
+  "C5": {
+   "anchor": "ANCHOR_A5_Signal",
+   "pos": [
+    53.2,
+    1.0,
+    33.8
+   ],
+   "stand": [
+    52.5,
+    0.45,
+    33.8
+   ],
+   "yaw": 90
+  },
+  "D1": {
+   "anchor": "ANCHOR_A5_DragonHead",
+   "pos": [
+    40.6,
+    2.0,
+    31.6
+   ],
+   "stand": [
+    40.6,
+    0.0,
+    30.4
+   ],
+   "yaw": 0
+  },
+  "D2": {
+   "anchor": "ANCHOR_A5_DragonBody",
+   "pos": [
+    35.0,
+    2.0,
+    31.6
+   ],
+   "stand": [
+    35.0,
+    0.0,
+    30.4
+   ],
+   "yaw": 0
+  },
+  "D3": {
+   "anchor": "ANCHOR_A5_DragonWords",
+   "pos": [
+    32.5,
+    2.0,
+    31.6
+   ],
+   "stand": [
+    32.5,
+    0.0,
+    30.4
+   ],
+   "yaw": 0
+  },
+  "D4": {
+   "anchor": "ANCHOR_A5_DragonRaise",
+   "pos": [
+    36.0,
+    1.2,
+    30.2
+   ],
+   "stand": [
+    36.0,
+    0.0,
+    29.4
+   ],
+   "yaw": 0
+  },
+  "D5": {
+   "anchor": "ANCHOR_A5_DragonDance",
+   "pos": [
+    24.0,
+    1.2,
+    31.0
+   ],
+   "stand": null,
+   "yaw": 0
+  },
+  "D6": {
+   "anchor": "ANCHOR_A5_StreetExit",
+   "pos": [
+    -44.0,
+    1.2,
+    31.0
+   ],
+   "stand": null,
+   "yaw": 0
+  },
+  "E1": {
+   "anchor": "ANCHOR_A5_StreetStart",
+   "pos": [
+    48.4,
+    1.2,
+    30.0
+   ],
+   "stand": [
+    47.7,
+    0.0,
+    30.0
+   ],
+   "yaw": 90
+  },
+  "E2": {
+   "anchor": "ANCHOR_A5_StreetMid",
+   "pos": [
+    0.0,
+    1.2,
+    31.0
+   ],
+   "stand": null,
+   "yaw": 0
+  },
+  "E3": {
+   "anchor": "ANCHOR_A5_RoadAltar",
+   "pos": [
+    -12.0,
+    0.95,
+    34.6
+   ],
+   "stand": [
+    -12.0,
+    0.0,
+    33.95
+   ],
+   "yaw": 0
+  },
+  "E4": {
+   "anchor": "ANCHOR_A5_ReturnAltar",
+   "pos": [
+    0.0,
+    1.9,
+    -3.4
+   ],
+   "stand": [
+    0.0,
+    0.9,
+    -0.6
+   ],
+   "yaw": 180
+  },
+  "F1": {
+   "anchor": "ANCHOR_A5_Codex",
+   "pos": [
+    -4.2,
+    0.846,
+    8.7
+   ],
+   "stand": [
+    -4.2,
+    0.0,
+    9.25
+   ],
+   "yaw": 180
+  },
+  "F2": {
+   "anchor": "ANCHOR_A5_EndingCam",
+   "pos": [
+    0.0,
+    0.9,
+    -1.6
+   ],
+   "stand": null,
+   "yaw": 180
+  },
+  "G1": {
+   "anchor": "ANCHOR_A5_G1_LinApo",
+   "pos": [
+    -2.4,
+    0.5,
+    19.6
+   ],
+   "stand": [
+    -2.4,
+    0.0,
+    20.5
+   ],
+   "yaw": 180
+  },
+  "G2": {
+   "anchor": "ANCHOR_A5_G2_Xiaoman",
+   "pos": [
+    -57.1,
+    -0.3,
+    10.5
+   ],
+   "stand": [
+    -57.1,
+    -0.45,
+    11.0
+   ],
+   "yaw": 180
+  },
+  "G3": {
+   "anchor": "ANCHOR_A5_G3_Beam",
+   "pos": [
+    4.4,
+    1.0,
+    9.0
+   ],
+   "stand": [
+    5.4,
+    0.0,
+    9.65
+   ],
+   "yaw": 180
+  },
+  "G4": {
+   "anchor": "ANCHOR_A5_G4_Boat",
+   "pos": [
+    -53.6,
+    -0.5,
+    10.3
+   ],
+   "stand": [
+    -54.9,
+    -0.45,
+    10.65
+   ],
+   "yaw": 90
+  },
+  "G5": {
+   "anchor": "ANCHOR_A5_G5_Salt",
+   "pos": [
+    -10.0,
+    1.0,
+    34.6
+   ],
+   "stand": [
+    -10.0,
+    0.0,
+    33.75
+   ],
+   "yaw": 0
+  },
+  "G6": {
+   "anchor": "ANCHOR_A5_G6_Drum",
+   "pos": [
+    -52.0,
+    1.0,
+    27.8
+   ],
+   "stand": [
+    -51.25,
+    0.0,
+    27.8
+   ],
+   "yaw": -90
+  },
+  "G7": {
+   "anchor": "ANCHOR_A5_G7_Water",
+   "pos": [
+    3.8,
+    0.6,
+    26.2
+   ],
+   "stand": [
+    3.8,
+    0.0,
+    25.45
+   ],
+   "yaw": 0
+  },
+  "G8": {
+   "anchor": "ANCHOR_A5_G8_Slogan",
+   "pos": [
+    18.0,
+    1.8,
+    35.0
+   ],
+   "stand": [
+    18.0,
+    0.0,
+    34.0
+   ],
+   "yaw": 0
+  },
+  "G9": {
+   "anchor": "ANCHOR_A5_G9_Tablet",
+   "pos": [
+    3.55,
+    1.9,
+    -4.25
+   ],
+   "stand": [
+    3.55,
+    0.9,
+    -3.6
+   ],
+   "yaw": 180
+  },
+  "G10": {
+   "anchor": "ANCHOR_A5_G10_Steps",
+   "pos": [
+    -63.0,
+    0.3,
+    33.0
+   ],
+   "stand": [
+    -62.3,
+    0.0,
+    33.0
+   ],
+   "yaw": -90
+  },
+  "G11": {
+   "anchor": "ANCHOR_A5_G11_Flag",
+   "pos": [
+    -30.0,
+    0.3,
+    29.4
+   ],
+   "stand": [
+    -30.0,
+    0.0,
+    30.2
+   ],
+   "yaw": 180
+  },
+  "G12": {
+   "anchor": "ANCHOR_A5_G12_Lantern",
+   "pos": [
+    -3.8,
+    0.8,
+    26.4
+   ],
+   "stand": [
+    -3.8,
+    0.0,
+    25.7
+   ],
+   "yaw": 0
+  },
+  "G13": {
+   "anchor": "ANCHOR_A5_G13_WaterTeam",
+   "pos": [
+    -20.0,
+    0.6,
+    28.2
+   ],
+   "stand": [
+    -20.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 180
+  },
+  "G14": {
+   "anchor": "ANCHOR_A5_G14_Chair",
+   "pos": [
+    -13.0,
+    0.6,
+    34.5
+   ],
+   "stand": [
+    -13.0,
+    0.0,
+    33.6
+   ],
+   "yaw": 0
+  }
+ },
+ "cast": {
+  "A5_Player": {
+   "pos": [
+    0.0,
+    0.0,
+    21.5
+   ],
+   "yaw": 180
+  },
+  "A5_Bingzhi": {
+   "pos": [
+    -1.6,
+    0.9,
+    -1.2
+   ],
+   "yaw": 180
+  },
+  "A5_LinApo": {
+   "pos": [
+    -2.4,
+    0.0,
+    20.0
+   ],
+   "yaw": 180
+  },
+  "A5_ChenShifu": {
+   "pos": [
+    5.4,
+    0.0,
+    10.0
+   ],
+   "yaw": 180
+  },
+  "A5_Xianghuo": {
+   "pos": [
+    4.4,
+    0.9,
+    -3.4
+   ],
+   "yaw": 200
+  },
+  "A5_Xiaoman": {
+   "pos": [
+    -57.6,
+    -0.45,
+    10.9
+   ],
+   "yaw": 160
+  },
+  "A5_ZhouShui": {
+   "pos": [
+    -54.8,
+    -0.45,
+    11.3
+   ],
+   "yaw": 200
+  },
+  "A5_OldBoatman": {
+   "pos": [
+    -52.6,
+    0.0,
+    16.4
+   ],
+   "yaw": 220
+  },
+  "A5_Akun": {
+   "pos": [
+    -51.4,
+    0.0,
+    27.4
+   ],
+   "yaw": 200
+  },
+  "A5_Axiu": {
+   "pos": [
+    -10.8,
+    0.0,
+    35.0
+   ],
+   "yaw": 160
+  },
+  "A5_Aliang": {
+   "pos": [
+    5.0,
+    0.0,
+    26.8
+   ],
+   "yaw": 210
+  },
+  "A5_Aqin": {
+   "pos": [
+    -19.2,
+    0.0,
+    28.6
+   ],
+   "yaw": 200
+  },
+  "A5_Shitou": {
+   "pos": [
+    -3.0,
+    0.0,
+    25.9
+   ],
+   "yaw": 170
+  }
+ },
+ "crowd": [
+  {
+   "pos": [
+    -8.0,
+    0.0,
+    23.0
+   ],
+   "yaw": 150
+  },
+  {
+   "pos": [
+    -5.9,
+    0.0,
+    23.0
+   ],
+   "yaw": 187
+  },
+  {
+   "pos": [
+    -3.8,
+    0.0,
+    23.0
+   ],
+   "yaw": 164
+  },
+  {
+   "pos": [
+    -1.7,
+    0.0,
+    23.0
+   ],
+   "yaw": 201
+  },
+  {
+   "pos": [
+    0.4,
+    0.0,
+    23.0
+   ],
+   "yaw": 178
+  },
+  {
+   "pos": [
+    2.5,
+    0.0,
+    23.0
+   ],
+   "yaw": 155
+  },
+  {
+   "pos": [
+    4.6,
+    0.0,
+    23.0
+   ],
+   "yaw": 192
+  },
+  {
+   "pos": [
+    6.7,
+    0.0,
+    23.0
+   ],
+   "yaw": 169
+  },
+  {
+   "pos": [
+    -8.0,
+    0.0,
+    24.6
+   ],
+   "yaw": 206
+  },
+  {
+   "pos": [
+    -5.9,
+    0.0,
+    24.6
+   ],
+   "yaw": 183
+  },
+  {
+   "pos": [
+    -3.8,
+    0.0,
+    24.6
+   ],
+   "yaw": 160
+  },
+  {
+   "pos": [
+    -1.7,
+    0.0,
+    24.6
+   ],
+   "yaw": 197
+  },
+  {
+   "pos": [
+    0.4,
+    0.0,
+    24.6
+   ],
+   "yaw": 174
+  },
+  {
+   "pos": [
+    2.5,
+    0.0,
+    24.6
+   ],
+   "yaw": 151
+  },
+  {
+   "pos": [
+    4.6,
+    0.0,
+    24.6
+   ],
+   "yaw": 188
+  },
+  {
+   "pos": [
+    6.7,
+    0.0,
+    24.6
+   ],
+   "yaw": 165
+  },
+  {
+   "pos": [
+    -8.0,
+    0.0,
+    26.2
+   ],
+   "yaw": 202
+  },
+  {
+   "pos": [
+    -5.9,
+    0.0,
+    26.2
+   ],
+   "yaw": 179
+  },
+  {
+   "pos": [
+    -3.8,
+    0.0,
+    26.2
+   ],
+   "yaw": 156
+  },
+  {
+   "pos": [
+    -1.7,
+    0.0,
+    26.2
+   ],
+   "yaw": 193
+  }
+ ],
+ "regions": {
+  "street": [
+   -47.0,
+   28.0,
+   47.0,
+   34.0
+  ],
+  "hall": [
+   -10.0,
+   -18.0,
+   10.0,
+   18.0
+  ],
+  "river": [
+   -100.0,
+   5.0,
+   -44.0,
+   14.0
+  ],
+  "bounds": [
+   -92.0,
+   -22.0,
+   74.0,
+   54.0
+  ],
+  "water_y": -0.75
+ }
+}

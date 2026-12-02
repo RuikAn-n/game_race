@@ -1076,6 +1076,433 @@
   "CH_WangYan_1941@A4C_CryLoop": {
    "events": [],
    "loop": true
+  },
+  "CH_WangYan_1941@A5_OpenCase": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Plant",
+     28
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_InspectPage": {
+   "events": [
+    [
+     "PageTurn",
+     10
+    ],
+    [
+     "PageTurn",
+     48
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_PatchPage": {
+   "events": [
+    [
+     "Grab",
+     6
+    ],
+    [
+     "Brush",
+     16
+    ],
+    [
+     "Brush",
+     24
+    ],
+    [
+     "Grab",
+     38
+    ],
+    [
+     "Plant",
+     44
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_PressPage": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Plant",
+     18
+    ],
+    [
+     "Plant",
+     24
+    ],
+    [
+     "Plant",
+     30
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_StitchBook": {
+   "events": [
+    [
+     "Stitch",
+     6
+    ],
+    [
+     "Stitch",
+     12
+    ],
+    [
+     "Stitch",
+     18
+    ],
+    [
+     "Stitch",
+     24
+    ],
+    [
+     "Stitch",
+     34
+    ],
+    [
+     "Stitch",
+     46
+    ],
+    [
+     "Stitch",
+     56
+    ],
+    [
+     "Tie",
+     66
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_WriteName": {
+   "events": [
+    [
+     "Brush",
+     10
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_WriteColophon": {
+   "events": [
+    [
+     "Brush",
+     10
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_CloseCase": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Plant",
+     16
+    ],
+    [
+     "Plant",
+     32
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_LightRiverLantern": {
+   "events": [
+    [
+     "Ignite",
+     14
+    ],
+    [
+     "Splash",
+     36
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_RaiseFlag": {
+   "events": [
+    [
+     "Grab",
+     6
+    ],
+    [
+     "PryEffort",
+     12
+    ],
+    [
+     "PryEffort",
+     24
+    ],
+    [
+     "PryEffort",
+     36
+    ],
+    [
+     "Tie",
+     44
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_MendFlag": {
+   "events": [
+    [
+     "Needle",
+     8
+    ],
+    [
+     "Needle",
+     24
+    ],
+    [
+     "Needle",
+     40
+    ],
+    [
+     "Tie",
+     54
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_CarryGenealogy": {
+   "events": [
+    [
+     "Footstep",
+     0
+    ],
+    [
+     "Footstep",
+     24
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_SewFlag": {
+   "events": [
+    [
+     "Needle",
+     8
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_SawWood": {
+   "events": [
+    [
+     "Saw",
+     8
+    ],
+    [
+     "Saw",
+     24
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_CarryBeam": {
+   "events": [
+    [
+     "Grab",
+     10
+    ],
+    [
+     "PryEffort",
+     24
+    ],
+    [
+     "Plant",
+     36
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_RowBoat": {
+   "events": [
+    [
+     "Splash",
+     24
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_WeighSalt": {
+   "events": [
+    [
+     "Grab",
+     10
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_QueueWater": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_PastePoster": {
+   "events": [
+    [
+     "Brush",
+     6
+    ],
+    [
+     "Brush",
+     12
+    ],
+    [
+     "Brush",
+     17
+    ],
+    [
+     "Brush",
+     22
+    ],
+    [
+     "Plant",
+     32
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_CleanTablet": {
+   "events": [
+    [
+     "Brush",
+     16
+    ],
+    [
+     "Brush",
+     32
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_SupportElder": {
+   "events": [
+    [
+     "Footstep",
+     0
+    ],
+    [
+     "Footstep",
+     16
+    ]
+   ],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5_DistributeLantern": {
+   "events": [
+    [
+     "Grab",
+     8
+    ],
+    [
+     "Give",
+     22
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_PourWater": {
+   "events": [
+    [
+     "Splash",
+     8
+    ],
+    [
+     "Splash",
+     20
+    ],
+    [
+     "Give",
+     30
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5_SitSilent": {
+   "events": [],
+   "loop": true
+  },
+  "CH_WangYan_1941@A5E_HoldCaseLoop": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5E_TellAncestors": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5E_RaiseHand": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5E_WatchLoop": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5C_ReceiveLantern": {
+   "events": [
+    [
+     "Receive",
+     10
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5C_HoldFlagLoop": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5C_DragonDanceLoop": {
+   "events": [
+    [
+     "Footstep",
+     0
+    ],
+    [
+     "Footstep",
+     16
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5C_GongWalkLoop": {
+   "events": [
+    [
+     "Gong",
+     6
+    ],
+    [
+     "Gong",
+     18
+    ],
+    [
+     "Footstep",
+     0
+    ],
+    [
+     "Footstep",
+     12
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5C_DrumBeatLoop": {
+   "events": [
+    [
+     "DrumHit",
+     6
+    ],
+    [
+     "DrumHit",
+     18
+    ]
+   ]
+  },
+  "CH_WangYan_1941@A5C_CheerLoop": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5C_KowtowLoop": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5C_WatchLoop": {
+   "events": []
+  },
+  "CH_WangYan_1941@A5C_WipeTearsLoop": {
+   "events": []
   }
  }
 }

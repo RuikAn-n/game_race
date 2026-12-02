@@ -1056,6 +1056,10 @@ for _m in ("rupu_a3_cast", "rupu_a3_props", "rupu_a3_env", "rupu_a3_text"):
 for _m in ("rupu_a4_props", "rupu_a4_env", "rupu_a4_cast", "rupu_a4_text"):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")):
         RECIPES.update(importlib.import_module(_m).recipes())
+# 第五幕补缺口（Docs/入谱_第五幕_建模与场景方案_v1.md、入谱_第五幕_文化场景与人物细化_v1.md）：道具、场景、人物/动作、文字贴图（文字模块排最后）
+for _m in ("rupu_a5_props", "rupu_a5_env", "rupu_a5_cast", "rupu_a5_text"):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")):
+        RECIPES.update(importlib.import_module(_m).recipes())
 
 
 # ====================================================================== 驱动
@@ -1091,6 +1095,9 @@ def render_preview(path, name):
     scene.render.resolution_x = 900
     scene.render.resolution_y = 700
     scene.render.filepath = path
+    for o in scene.objects:                         # 碰撞体不进预览图
+        if o.name.startswith("COL_"):
+            o.hide_render = True
     ref = bpy.data.collections.get("_REF")
     if ref:
         ref.hide_render = name.startswith("ENV_")

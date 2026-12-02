@@ -20,6 +20,7 @@
 //   第四幕 寻谱：PF_VFX_Dust 废墟浮尘(循环) PF_VFX_Snow 1941 冬落雪(循环，挂相机)
 //   第三幕补充 12 个 PF_VFX_A3_*：见下面 BuildAct3()
 //   第四幕补充 8 个 PF_VFX_A4_*：见下面 BuildAct4()（单独生成：-executeMethod Rupu.EditorTools.RupuVfx.BuildAct4CLI）
+//   第五幕补充 8 个 PF_VFX_A5_*：见下面 BuildAct5()（单独生成：-executeMethod Rupu.EditorTools.RupuVfx.BuildAct5CLI）
 using System;
 using System.IO;
 using UnityEditor;
@@ -56,6 +57,22 @@ namespace Rupu.EditorTools
         public static void BuildAct4CLI()
         {
             try { BuildAct4Menu(); EditorApplication.Exit(0); }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        [MenuItem("入谱/特效/只生成第五幕特效", priority = 72)]
+        public static void BuildAct5Menu()
+        {
+            Directory.CreateDirectory(Dir);
+            var soft = SoftTexture();
+            BuildAct5(Mat("M_VFX_Alpha", soft, false), Mat("M_VFX_Add", soft, true));
+            AssetDatabase.SaveAssets();
+            Debug.Log("[VFX] 第五幕特效已生成：" + Dir);
+        }
+
+        public static void BuildAct5CLI()
+        {
+            try { BuildAct5Menu(); EditorApplication.Exit(0); }
             catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
         }
 
@@ -411,6 +428,7 @@ namespace Rupu.EditorTools
             });
             BuildAct3(alpha, add);
             BuildAct4(alpha, add);
+            BuildAct5(alpha, add);
         }
 
         // ------------------------------------------------------------ 第三幕补充（Docs/第三幕_建模清单.md §8.1，Docs/act3_assets.md）
@@ -682,6 +700,128 @@ namespace Rupu.EditorTools
                 var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.ConeVolume; sh.angle = 14f; sh.radius = 0.04f; sh.length = 5f;
                 var n = ps.noise; n.enabled = true; n.strength = 0.08f; n.frequency = 0.6f;
                 Fade(ps, new Color(1f, 0.96f, 0.85f), 0.35f);
+            });
+        }
+
+        // ------------------------------------------------------------ 第五幕补充（Docs/入谱_第五幕_建模与场景方案_v1.md §5.3，Docs/act5_assets.md）
+        //   PF_VFX_A5_IncenseSmoke 庙前大香炉 / 香案的粗香烟(循环)   PF_VFX_A5_Candle 烛火 + 暖点光(循环，河灯 / 路祭桌)
+        //   PF_VFX_A5_RiverLantern 河灯：烛火 + 水面倒影光晕 + 涟漪(循环，挂在河灯上随灯漂)
+        //   PF_VFX_A5_FlagWave 旗布被风扯的碎屑 + 尘(循环，挂旗杆顶)   PF_VFX_A5_DragonLight 龙灯节内暖光(循环，带点光)
+        //   PF_VFX_A5_Confetti 彩纸屑(一次，起驾 / 收灯)   PF_VFX_A5_Firecracker 鞭炮：火花 + 红纸屑 + 硝烟(一次，约 3 s)
+        //   PF_VFX_A5_InkDry 墨迹干透时的一缕水汽 + 墨色收拢(一次，写名 / 写跋后)
+        static void BuildAct5(Material alpha, Material add)
+        {
+            Save("PF_VFX_A5_IncenseSmoke", go =>
+            {
+                var ps = PS(go, alpha, 6f, 0.4f, 0.12f, 200, new Color(0.84f, 0.83f, 0.8f, 0.35f), ParticleSystemSimulationSpace.World);
+                Emit(ps, 22);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Circle; sh.radius = 0.25f;
+                go.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                Grow(ps, 0.8f, 8f); Fade(ps, new Color(0.84f, 0.83f, 0.8f), 0.35f);
+                var n = ps.noise; n.enabled = true; n.strength = 0.25f; n.frequency = 0.5f; n.scrollSpeed = 0.2f;
+            });
+            Save("PF_VFX_A5_Candle", go =>
+            {
+                var ps = PS(go, add, 0.3f, 0.15f, 0.035f, 20, new Color(1f, 0.7f, 0.32f, 0.95f), ParticleSystemSimulationSpace.Local);
+                Emit(ps, 26);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 3f; sh.radius = 0.004f;
+                go.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                Grow(ps, 1f, 0.25f); Fade(ps, new Color(1f, 0.66f, 0.3f), 0.95f);
+                AddLight(go, new Color(1f, 0.7f, 0.4f), 2.5f, 0.7f, new Vector3(0f, 0f, 0.05f));
+            });
+            Save("PF_VFX_A5_RiverLantern", go =>
+            {
+                var flame = Child(go, "Flame");
+                flame.transform.localPosition = new Vector3(0f, 0.085f, 0f);
+                flame.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                var ps = PS(flame, add, 0.3f, 0.12f, 0.03f, 20, new Color(1f, 0.72f, 0.35f, 0.95f), ParticleSystemSimulationSpace.Local);
+                Emit(ps, 24);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 3f; sh.radius = 0.004f;
+                Grow(ps, 1f, 0.3f); Fade(ps, new Color(1f, 0.68f, 0.3f), 0.95f);
+                AddLight(go, new Color(1f, 0.66f, 0.36f), 3f, 0.9f, new Vector3(0f, 0.12f, 0f));
+                var glow = Child(go, "Glow");                       // 水面上的一圈光晕（水平）
+                glow.transform.localPosition = new Vector3(0f, 0.005f, 0f);
+                var gps = PS(glow, add, 1.6f, 0f, 0.6f, 6, new Color(1f, 0.62f, 0.3f, 0.22f), ParticleSystemSimulationSpace.Local);
+                Emit(gps, 3);
+                glow.GetComponent<ParticleSystemRenderer>().renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+                Fade(gps, new Color(1f, 0.62f, 0.3f), 0.22f);
+                var ring = Child(go, "Ripple");
+                ring.transform.localPosition = new Vector3(0f, 0.002f, 0f);
+                var rps = PS(ring, alpha, 2.2f, 0f, 0.15f, 8, new Color(0.8f, 0.85f, 0.88f, 0.25f), ParticleSystemSimulationSpace.World);
+                Emit(rps, 1.2f);
+                ring.GetComponent<ParticleSystemRenderer>().renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+                Grow(rps, 0.4f, 6f); Fade(rps, new Color(0.8f, 0.85f, 0.88f), 0.25f);
+            });
+            Save("PF_VFX_A5_FlagWave", go =>
+            {
+                var ps = PS(go, alpha, 2.5f, 1.2f, 0.03f, 60, new Color(0.75f, 0.42f, 0.32f, 0.9f), ParticleSystemSimulationSpace.World);
+                Emit(ps, 6); Gravity(ps, 0.05f);
+                var main = ps.main; main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(0.1f, 1.2f, 0.1f);
+                var v = ps.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World;
+                v.x = new ParticleSystem.MinMaxCurve(0.6f, 1.4f); v.y = new ParticleSystem.MinMaxCurve(-0.2f, 0.2f); v.z = new ParticleSystem.MinMaxCurve(-0.2f, 0.2f);
+                var n = ps.noise; n.enabled = true; n.strength = 0.6f; n.frequency = 1.2f;
+                var rot = ps.rotationOverLifetime; rot.enabled = true; rot.z = new ParticleSystem.MinMaxCurve(-5f, 5f);
+                Fade(ps, new Color(0.75f, 0.42f, 0.32f), 0.9f);
+            });
+            Save("PF_VFX_A5_DragonLight", go =>
+            {
+                var ps = PS(go, add, 0.8f, 0.02f, 0.5f, 10, new Color(1f, 0.68f, 0.32f, 0.3f), ParticleSystemSimulationSpace.Local);
+                Emit(ps, 8);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Sphere; sh.radius = 0.12f;
+                Fade(ps, new Color(1f, 0.68f, 0.32f), 0.3f);
+                AddLight(go, new Color(1f, 0.66f, 0.34f), 3.5f, 1.1f, Vector3.zero);
+            });
+            Save("PF_VFX_A5_Confetti", go =>
+            {
+                var ps = PS(go, alpha, 4f, 3f, 0.06f, 220, Color.white, ParticleSystemSimulationSpace.World);
+                Burst(ps, 160); Gravity(ps, 0.12f);
+                var main = ps.main; main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+                var g = new ParticleSystem.MinMaxGradient(new Color(0.75f, 0.25f, 0.18f), new Color(0.85f, 0.7f, 0.35f));
+                g.mode = ParticleSystemGradientMode.TwoColors; main.startColor = g;
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 35f; sh.radius = 0.3f;
+                go.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                var n = ps.noise; n.enabled = true; n.strength = 0.8f; n.frequency = 0.7f;
+                var rot = ps.rotationOverLifetime; rot.enabled = true; rot.z = new ParticleSystem.MinMaxCurve(-6f, 6f);
+                Collide(ps, 0f);
+            });
+            Save("PF_VFX_A5_Firecracker", go =>
+            {
+                var ps = PS(go, add, 0.25f, 2.5f, 0.04f, 300, new Color(1f, 0.85f, 0.5f, 1f), ParticleSystemSimulationSpace.World);
+                var main = ps.main; main.loop = false; main.prewarm = false; main.playOnAwake = false; main.duration = 3f;
+                Emit(ps, 90);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(0.1f, 1.4f, 0.1f);
+                Stretch(go, 0.04f);
+                var lightGo = Child(go, "FlashLight");
+                var l = lightGo.AddComponent<Light>();
+                l.type = LightType.Point; l.color = new Color(1f, 0.75f, 0.45f); l.range = 6f; l.intensity = 2f; l.shadows = LightShadows.None;
+                lightGo.SetActive(false);
+                var lights = ps.lights; lights.enabled = true; lights.light = l; lights.ratio = 0.05f; lights.maxLights = 3;
+                var bits = Child(go, "Paper");
+                var bps = PS(bits, alpha, 3f, 1.5f, 0.03f, 300, new Color(0.72f, 0.22f, 0.16f, 1f), ParticleSystemSimulationSpace.World);
+                var bm = bps.main; bm.loop = false; bm.prewarm = false; bm.playOnAwake = false; bm.duration = 3f;
+                bm.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+                Emit(bps, 70); Gravity(bps, 0.25f);
+                var bsh = bps.shape; bsh.shapeType = ParticleSystemShapeType.Box; bsh.scale = new Vector3(0.1f, 1.4f, 0.1f);
+                Collide(bps, 0f);
+                var smoke = Child(go, "Smoke");
+                var sps = PS(smoke, alpha, 3.5f, 0.4f, 0.4f, 120, new Color(0.78f, 0.77f, 0.74f, 0.4f), ParticleSystemSimulationSpace.World);
+                var sm = sps.main; sm.loop = false; sm.prewarm = false; sm.playOnAwake = false; sm.duration = 3f;
+                Emit(sps, 25); Gravity(sps, -0.03f);
+                var ssh = sps.shape; ssh.shapeType = ParticleSystemShapeType.Box; ssh.scale = new Vector3(0.2f, 1.4f, 0.2f);
+                Grow(sps, 0.6f, 3f); Fade(sps, new Color(0.78f, 0.77f, 0.74f), 0.4f);
+            });
+            Save("PF_VFX_A5_InkDry", go =>
+            {
+                var ps = PS(go, alpha, 1.6f, 0.12f, 0.05f, 30, new Color(0.85f, 0.85f, 0.85f, 0.25f), ParticleSystemSimulationSpace.World);
+                Burst(ps, 14); Gravity(ps, -0.02f);
+                var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(0.12f, 0.01f, 0.2f);
+                Grow(ps, 0.5f, 3f); Fade(ps, new Color(0.85f, 0.85f, 0.85f), 0.25f);
+                var ink = Child(go, "Ink");
+                var ips = PS(ink, alpha, 1.2f, 0f, 0.08f, 6, new Color(0.05f, 0.05f, 0.06f, 0.5f), ParticleSystemSimulationSpace.Local);
+                Burst(ips, 4);
+                ink.GetComponent<ParticleSystemRenderer>().renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+                Grow(ips, 1.4f, 0.6f); Fade(ips, new Color(0.05f, 0.05f, 0.06f), 0.5f);
             });
         }
 

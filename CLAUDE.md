@@ -43,6 +43,8 @@ Docs/                    日常用法.md（给人看的操作手册）、asset_s
                          第三幕_守城_策划案_v1.md、入谱_第二幕_筑堡_策划案_v2.md、第二幕_DECISIONS.md、入谱_十结局完整历程.md、
                          入谱_三幕对照与建模缺口总表_2026-11-30.md、入谱_第四幕_藏谱_策划案_v1.md、入谱_第四幕_建模与场景方案_v1.md、
                          act4_assets.md（第四幕建模完成情况与接入说明）
+                         入谱_第五幕_修谱与巡游_策划案_v1.md、入谱_第五幕_文化场景与人物细化_v1.md、入谱_第五幕_建模与场景方案_v1.md、
+                         act5_assets.md（第五幕建模完成情况与接入说明）
                          策划/文本：入谱_第二幕_筑堡_策划案_v1.md、入谱_第一幕_人物文本.md、入谱_美术建模清单.md、
                          入谱_当前建模缺口清单.md、第一幕_队友README.md
   Docs/private/          原始策划案 PDF、B 执行手册（只读原件，同样公开入库）
@@ -103,7 +105,7 @@ Tools/mac/serve_build.sh               # 在 VMware 内网发布 zip，VM 里用
 - 程序化白模由 `Tools/blender/build_yongchang.py` 生成，已存在的 .blend 默认跳过（保护手改）；`--force` 会覆盖。
 - 碰撞约定：`COL_*` 只做碰撞，`NOCOL_*` 不加碰撞。
 - 人物（见 Docs/characters.md）：`Tools/blender/rupu_char.py` 程序化生成，骨骼用团结 Humanoid 标准名；共用动画 `CH_WangYan_1941@Idle/Walk/Run` + 控制器 `AC_Humanoid_Locomotion`（Speed 参数）；场景摆放在 `era_kits.json` 的 `cast`。
-- 各幕生成模块（每幕一个文件，由 build_yongchang.py 统一导入）：`rupu_act1p1` `rupu_ming_house` `rupu_ming_civic` `rupu_act2` `rupu_enemy` `rupu_act45`；第二幕补缺口另有 `rupu_a2_sand/text/site/anim/city`（排在后面，同名配方覆盖＝包装已有资产；包装时从 `build_yongchang.RECIPES` 取原配方，不要直接调原模块函数）；第三幕补缺口是 `rupu_a3_cast/props/env/text`（见 Docs/act3_assets.md，预览图 `rupu_a3_shots.py`）；第四幕是 `rupu_a4_props/env/cast/text`（见 Docs/act4_assets.md；藏点/破祠/散页由 `rupu_a4_env` 包装原配方，锚点导出到 `Data/act4_anchors.json`，用 `rupu_a4_env.py -- --anchors` 重生成，不手改）；明代建筑导出时自动生成 LOD（`--no-lod` 关）；人物扩展用 `rupu_char` 的 `HAIR_HOOKS/EXTRA_HOOKS/GESTURE_HOOKS`，不必改 rupu_char.py。共用动作自动收进 `AC_Humanoid_Locomotion`；敌人/Boss 动作在 `AC_Combat`（`RupuCharacters.ControllersCLI`）。
+- 各幕生成模块（每幕一个文件，由 build_yongchang.py 统一导入）：`rupu_act1p1` `rupu_ming_house` `rupu_ming_civic` `rupu_act2` `rupu_enemy` `rupu_act45`；第二幕补缺口另有 `rupu_a2_sand/text/site/anim/city`（排在后面，同名配方覆盖＝包装已有资产；包装时从 `build_yongchang.RECIPES` 取原配方，不要直接调原模块函数）；第三幕补缺口是 `rupu_a3_cast/props/env/text`（见 Docs/act3_assets.md，预览图 `rupu_a3_shots.py`）；第四幕是 `rupu_a4_props/env/cast/text`（见 Docs/act4_assets.md；藏点/破祠/散页由 `rupu_a4_env` 包装原配方，锚点导出到 `Data/act4_anchors.json`，用 `rupu_a4_env.py -- --anchors` 重生成，不手改）；明代建筑导出时自动生成 LOD（`--no-lod` 关）；第五幕是 `rupu_a5_props/env/cast/text`（见 Docs/act5_assets.md；`rupu_a5_env` 里是整幕布局 `PLACEMENTS` 与 50 个互动点，`--anchors` 生成 `Data/act5_anchors.json`，不手改；团结侧 `Assets/第五幕/`，`Act5SceneBuilder` 只读这个 JSON）；人物扩展用 `rupu_char` 的 `HAIR_HOOKS/EXTRA_HOOKS/GESTURE_HOOKS`，不必改 rupu_char.py。共用动作自动收进 `AC_Humanoid_Locomotion`；敌人/Boss 动作在 `AC_Combat`（`RupuCharacters.ControllersCLI`）。
 - 第一幕（见 Docs/act1_assets.md）：道具/街市 `Tools/blender/rupu_act1.py`；共用动作 `CH_WangYan_1941@<动作>` 是控制器里的同名状态，脚本 `CrossFade` 进入；NPC 挂 `Act1ClanActor`；特效 `RupuVfx`（`PF_VFX_*`，URP 粒子材质存成资产）；场景 `Act1RocSceneBuilder.Create`。人形动作片段的根运动一律烘进姿势。
 
 ## 注意事项（踩过的坑）

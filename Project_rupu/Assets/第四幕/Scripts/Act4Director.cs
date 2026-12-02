@@ -1430,7 +1430,7 @@ namespace Rupu.Act4
             GUI.Label(new Rect(r.x + 20, r.y + 130, 800, 110), Act4State.Summary(), smallStyle);
             GUI.Label(new Rect(r.x + 20, r.y + 250, 800, 120),
                 "交给第五幕：\n" + Act4Handoff.Describe(), smallStyle);
-            GUI.Label(new Rect(r.x + 20, r.y + 420, 800, 24), "按 T 翻到 1945 年那一页（第五幕待接入）· 按 R 重来", smallStyle);
+            GUI.Label(new Rect(r.x + 20, r.y + 420, 800, 24), "按 T 翻到 1945 年那一页（进入第五幕 · 修谱与巡游）· 按 R 重来", smallStyle);
         }
     }
 }
