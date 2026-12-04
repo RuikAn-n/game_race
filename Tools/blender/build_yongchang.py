@@ -1060,6 +1060,11 @@ for _m in ("rupu_a4_props", "rupu_a4_env", "rupu_a4_cast", "rupu_a4_text"):
 for _m in ("rupu_a5_props", "rupu_a5_env", "rupu_a5_cast", "rupu_a5_text"):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")):
         RECIPES.update(importlib.import_module(_m).recipes())
+# 第五幕 1945 巡游版（Docs/入谱_第五幕_1945巡游版_建模清单_v2.md）：路线件、光复层场景组、1945 服装人物。
+# 排在 rupu_a5_text 之后：并入已有资产时通过 RECIPES 取的是带文字贴图的配方；别名资产覆盖同名项。
+for _m in ("rupu_a5_v2",):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + ".py")):
+        RECIPES.update(importlib.import_module(_m).recipes())
 
 
 # ====================================================================== 驱动
